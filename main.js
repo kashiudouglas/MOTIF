@@ -1,7 +1,7 @@
 const stories = {
   film: {
     category: '胶片摄影 / FILM PHOTOGRAPHY',
-    number: 'STORY 01 — 03',
+    number: 'STORY 01 — 05',
     title: '把日常，装进取景框',
     english: 'Life, through a different lens.',
     lead: '当生活被按下快进键，胶片让我重新学习等待。等一束光，等一个瞬间，也等一张照片慢慢显出它本来的模样。',
@@ -25,7 +25,7 @@ const stories = {
   },
   vinyl: {
     category: '黑胶音乐 / VINYL CULTURE',
-    number: 'STORY 02 — 03',
+    number: 'STORY 02 — 05',
     title: '唱针落下，时间慢了下来',
     english: 'For the love of listening.',
     lead: '算法总能猜中下一首歌，但一张唱片教会我的，是不急着跳到下一首。让音乐按它原本的顺序发生。',
@@ -47,9 +47,33 @@ const stories = {
       <p>下一次去现场，我依然会举起手机记录一小段。但更多时候，我想把手机放下，让自己真正站在声音里。</p>
     `,
   },
+  reading: {
+    category: '独立阅读 / READING',
+    number: 'STORY 03 — 05',
+    title: '在书页之间，留一会儿',
+    english: 'Notes between the pages.',
+    lead: '有些书并不提供答案，只是替我们保存一个问题。等到某一天重读，才发现自己也成为了故事的一部分。',
+    author: '文字 / 许青',
+    read: '5 MIN READ · 2026.12',
+    image: '/images/reading.jpg',
+    alt: '窗边一字排开、带着不同阅读痕迹的书',
+    caption: '一本读过的书，也保存着阅读它时的自己。',
+    motif: '书籍、文字、独立书店',
+    prose: `
+      <p>我的床头总放着两三本没有读完的书。一本小说，一本随笔，还有一本不知道什么时候才会翻完的厚重社科。以前我会为这种「未完成」感到内疚，现在却觉得，阅读本来就不需要按照统一的节奏发生。</p>
+      <p>有些故事适合一口气读完，有些句子却需要在心里停留很久。书本给了我一种自由：可以暂时离开眼前的生活，也可以在任何时候回来。</p>
+      <blockquote>阅读不是为了抵达终点，<br />而是多一种理解生活的角度。</blockquote>
+      <h3>在页边留下自己的痕迹</h3>
+      <p>我喜欢在书里夹一张车票，或用铅笔写下当天的日期。重读时，这些痕迹会把另一个时刻的我带回来。同样的段落，因为经历不同，也会产生完全不同的回响。</p>
+      <p>所以我不太追求一年读多少本。真正重要的，也许是合上一本书之后，某个想法依然留在心里，并悄悄改变我看待日常的方式。</p>
+      <h3>逛书店，也是在读一座城市</h3>
+      <p>周末我喜欢去不同的独立书店。空间的大小、选书的方向、店主留下的手写推荐，都让一家书店有了自己的性格。即使最后只买一本，也像是带回了一小段城市记忆。</p>
+      <p>如果你最近不知道读什么，不妨先去附近的书店走走。不用列出宏大的清单，只需要从一本让你愿意翻开第一页的书开始。</p>
+    `,
+  },
   coffee: {
     category: '咖啡生活 / SLOW COFFEE',
-    number: 'STORY 03 — 03',
+    number: 'STORY 04 — 05',
     title: '一杯咖啡里的生活刻度',
     english: 'A slower start to the day.',
     lead: '磨豆、注水、等待。短短几分钟里，世界的音量慢慢降低，一天的轮廓也逐渐清晰。',
@@ -69,6 +93,30 @@ const stories = {
       <h3>分享，让风味有了记忆</h3>
       <p>比起独自研究，我更喜欢替朋友冲一杯。有人爱清爽明亮的酸，有人偏爱坚果和巧克力的醇厚。杯子递过去的时候，我们也顺便交换了最近的生活。</p>
       <p>也许以后再闻到某种香气，我会想起某个下午、某次聊天和坐在对面的人。这大概就是一杯咖啡最长久的余韵。</p>
+    `,
+  },
+  city: {
+    category: '城市散步 / CITY WALKS',
+    number: 'STORY 05 — 05',
+    title: '用脚步，重新认识一座城',
+    english: 'Take the long way home.',
+    lead: '地图总能算出最快的路线，但一座城市真正迷人的部分，往往藏在那些需要绕一点路才能抵达的地方。',
+    author: '文字与摄影 / 江然',
+    read: '5 MIN READ · 2026.12',
+    image: '/images/city.jpg',
+    alt: '高楼之间延伸的城市街道与黄色出租车',
+    caption: '离开最短路线，城市才会露出规划之外的表情。',
+    motif: '街道、建筑、城市观察',
+    prose: `
+      <p>我习惯在周末选一站提前下车，再慢慢走回家。没有非去不可的地标，也不查评分最高的店。只是沿着街道往前，在感兴趣的路口转弯，让脚步代替搜索框做决定。</p>
+      <p>这样走过几次之后，我才发现熟悉的通勤路线之外，还有修表铺、老理发店、开在居民楼下的花店，以及傍晚会把整条街染成金色的树。</p>
+      <blockquote>散步不是从 A 点到 B 点，<br />而是允许自己被沿途吸引。</blockquote>
+      <h3>城市有自己的速度</h3>
+      <p>清晨的街道属于送货车和早餐铺，中午属于短暂离开办公室的人，夜晚则亮起另一种灯。走慢一点，就能看到城市如何在一天里不断变换角色。</p>
+      <p>我会拍下有趣的招牌，也记下听到的方言和闻到的食物香气。它们无法构成一份标准旅行攻略，却组成了一张只属于我的城市地图。</p>
+      <h3>不需要走得很远</h3>
+      <p>探索不一定发生在远方。换一条回家的小路，经过一座从未走进的公园，或者抬头看看每天经过的建筑，都可能是重新认识这里的开始。</p>
+      <p>下一次出门，不妨给自己多留半个小时。不追求步数，也不追求效率，只是认真走一段路，看看这座城市今天想告诉你什么。</p>
     `,
   },
 };
@@ -123,7 +171,7 @@ document.querySelector('.article-header .brand').addEventListener('click', (even
 });
 document.querySelector('.article-back').addEventListener('click', () => {
   closeStory();
-  document.querySelector('#stories').scrollIntoView({ behavior: 'smooth' });
+  document.querySelector('#collection').scrollIntoView({ behavior: 'smooth' });
 });
 dialog.addEventListener('close', () => {
   document.body.classList.remove('dialog-open');
@@ -154,4 +202,4 @@ const sectionObserver = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-20% 0px -65% 0px' });
 
-document.querySelectorAll('#home, #stories, #members').forEach((section) => sectionObserver.observe(section));
+document.querySelectorAll('#collection, #about, #contributors').forEach((section) => sectionObserver.observe(section));
