@@ -70,6 +70,10 @@ body.feature-page {
 .book__label { margin: 30px 0 0; font-family: var(--reading); font-size: clamp(24px, 3.4vw, 32px); font-weight: 500; letter-spacing: .01em; }
 .book__label-zh { margin: 10px 0 0; color: #7c7669; font-family: var(--reading); font-size: 15px; letter-spacing: .04em; }
 .written { margin-top: 46px; }
+.book__cover { margin: 34px 0 0; }
+.book__cover img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.written--after-cover { margin-top: 20px; }
+.written--after-cover .written__tagline { margin-bottom: 44px; }
 .written__title { margin: 0; font-family: var(--reading); font-size: clamp(30px, 4.4vw, 40px); font-weight: 500; letter-spacing: -.015em; line-height: 1.25; }
 .written__byline { margin: 8px 0 0; color: #7c7669; font-family: var(--reading); font-size: 15px; }
 .written__tagline { margin: 26px 0 52px; color: #8b8577; font-size: 11px; letter-spacing: .16em; }
