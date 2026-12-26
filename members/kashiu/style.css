@@ -1,3 +1,8 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+img { display: block; width: 100%; }
+
 .feature {
   --paper: #fbfaf7;
   --card: #f1ece2;

@@ -1,2 +1,4 @@
 .uploads/
 .trae-html-share-packages/
+node_modules/
+dist/
