@@ -68,6 +68,8 @@ body.feature-page {
 .worlds__intro { margin: 36px 0 0; font-family: var(--reading); font-size: clamp(18px, 2.3vw, 22px); line-height: 1.95; letter-spacing: .01em; }
 
 .book__label { margin: 30px 0 0; font-family: var(--reading); font-size: clamp(24px, 3.4vw, 32px); font-weight: 500; letter-spacing: .01em; }
+.book__kicker { margin: 26px 0 0; color: #7c7669; font-size: 11px; letter-spacing: .16em; }
+.book__kicker + .book__label { margin-top: 14px; }
 .book__label-zh { margin: 10px 0 0; color: #7c7669; font-family: var(--reading); font-size: 15px; letter-spacing: .04em; }
 .written { margin-top: 46px; }
 .book__cover { margin: 34px 0 0; }
