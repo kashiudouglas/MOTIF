@@ -13,6 +13,7 @@ export default defineConfig({
         zhangsunShaoboWorlds: resolve(__dirname, 'members/zhangsun-shaobo/worlds.html'),
         zhangsunShaoboSystem: resolve(__dirname, 'members/zhangsun-shaobo/system.html'),
         zhangsunShaoboJoin: resolve(__dirname, 'members/zhangsun-shaobo/join.html'),
+        kouwenjun: resolve(__dirname, 'members/kouwenjun/index.html'),
       },
     },
   },

@@ -1,0 +1,326 @@
+/* 超凡蜘蛛侠 兴趣主页 */
+body
+{
+	font-family: Arial, "Microsoft YaHei", sans-serif;
+	margin: 0;
+	padding: 0;
+	background-color: #f3f0ea;
+	color: #1d1b17;
+}
+
+.n1
+{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 18px 30px;
+	background-color: #fffdf8;
+	border-bottom: 1px solid #e7e0d3;
+}
+
+.n2
+{
+	font-family: Georgia, "Times New Roman", serif;
+	font-weight: bold;
+	font-size: 18px;
+}
+
+.n3 span
+{
+	font-size: 14px;
+	color: #555;
+	margin-left: 24px;
+	cursor: pointer;
+}
+
+.n3 span:active
+{
+	color: #b43a2b;
+}
+
+.n3 a
+{
+	margin-left: 24px;
+	color: #555;
+	font-size: 14px;
+	text-decoration: none;
+}
+
+.n3 a:hover
+{
+	color: #b43a2b;
+}
+
+.w1
+{
+	width: 80%;
+	margin: 0 auto;
+	padding: 30px 0;
+}
+
+h2
+{
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 24px;
+	margin: 0 0 18px 0;
+	padding-bottom: 8px;
+	border-bottom: 1px solid #e7e0d3;
+}
+
+.c1
+{
+	background-color: #fffdf8;
+	border: 1px solid #e7e0d3;
+	border-radius: 6px;
+	box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+	overflow: hidden;
+	margin-bottom: 30px;
+}
+
+.c2 img
+{
+	width: 100%;
+	display: block;
+}
+
+.c3
+{
+	padding: 24px 26px;
+}
+
+.c4
+{
+	color: #b43a2b;
+	font-size: 13px;
+	margin: 0 0 10px 0;
+}
+
+.c1 h1
+{
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 30px;
+	margin: 0 0 6px 0;
+}
+
+.c5
+{
+	font-family: Georgia, "Times New Roman", serif;
+	color: #9a9284;
+	font-size: 15px;
+	margin: 0 0 16px 0;
+}
+
+.c6
+{
+	color: #555;
+	font-size: 15px;
+	line-height: 1.9;
+	margin: 0 0 16px 0;
+}
+
+.c7
+{
+	color: #9a9284;
+	font-size: 13px;
+	text-align: right;
+	margin: 0;
+}
+
+.s1
+{
+	margin-bottom: 30px;
+}
+
+.s3
+{
+	margin-bottom: 16px;
+}
+
+.s3 p
+{
+	color: #555;
+	font-size: 15px;
+	line-height: 1.9;
+	margin: 0 0 14px 0;
+}
+
+.s4 img
+{
+	width: 100%;
+	display: block;
+	border-radius: 6px;
+}
+
+.s5
+{
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+}
+
+.s6
+{
+	width: 30%;
+	box-sizing: border-box;
+	background-color: #fffdf8;
+	border: 1px solid #e7e0d3;
+	border-radius: 6px;
+	padding: 20px;
+	margin-bottom: 16px;
+}
+
+.s7
+{
+	border: 2px solid #b43a2b;
+	background-color: #fbf3f1;
+}
+
+.s6 h3
+{
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 18px;
+	margin: 0 0 10px 0;
+}
+
+.s6 p
+{
+	color: #555;
+	font-size: 14px;
+	line-height: 1.8;
+	margin: 0;
+}
+
+.s8
+{
+	background-color: #fffdf8;
+	border: 1px solid #e7e0d3;
+	border-radius: 6px;
+	padding: 24px 26px;
+	margin-bottom: 30px;
+}
+
+.s9
+{
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+}
+
+.s10
+{
+	width: 30%;
+	box-sizing: border-box;
+	background-color: #fbf7f1;
+	border: 1px solid #e7e0d3;
+	border-radius: 6px;
+	padding: 20px;
+	margin-bottom: 16px;
+}
+
+.s10 h3
+{
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 18px;
+	margin: 0 0 10px 0;
+}
+
+.s10 p
+{
+	color: #555;
+	font-size: 14px;
+	line-height: 1.8;
+	margin: 0;
+}
+
+.s11
+{
+	margin-bottom: 30px;
+}
+
+.s12
+{
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.s13
+{
+	width: 48%;
+	box-sizing: border-box;
+	background-color: #fffdf8;
+	border: 1px solid #e7e0d3;
+	border-radius: 6px;
+	padding: 16px;
+	margin-right: 2%;
+	margin-bottom: 16px;
+}
+
+.s13 video
+{
+	width: 100%;
+	display: block;
+	background-color: #1d1b17;
+	border-radius: 4px;
+	margin-bottom: 12px;
+}
+
+.s14
+{
+	font-weight: bold;
+	font-size: 15px;
+	margin: 0 0 6px 0;
+}
+
+.s15
+{
+	color: #9a9284;
+	font-size: 13px;
+	line-height: 1.7;
+	margin: 0;
+}
+
+.f1
+{
+	text-align: center;
+	padding: 20px;
+	color: #9a9284;
+	font-size: 13px;
+}
+
+@media (max-width: 700px)
+{
+	.n1
+	{
+		flex-wrap: wrap;
+		gap: 12px;
+		padding: 16px 20px;
+	}
+
+	.n3
+	{
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.n3 span,
+	.n3 a
+	{
+		margin-left: 0;
+	}
+
+	.w1
+	{
+		width: calc(100% - 32px);
+	}
+
+	.s6,
+	.s10,
+	.s13
+	{
+		width: 100%;
+		margin-right: 0;
+	}
+}
