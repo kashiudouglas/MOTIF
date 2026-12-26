@@ -8,6 +8,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         betweenTheLines: resolve(__dirname, 'between-the-lines.html'),
+        starRail: resolve(__dirname, 'star-rail.html'),
       },
     },
   },
