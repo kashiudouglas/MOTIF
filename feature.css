@@ -67,6 +67,20 @@ body.feature-page {
 .worlds__label { margin: 28px 0 0; color: #7c7669; font-size: 12px; letter-spacing: .16em; }
 .worlds__intro { margin: 36px 0 0; font-family: var(--reading); font-size: clamp(18px, 2.3vw, 22px); line-height: 1.95; letter-spacing: .01em; }
 
+.book__label { margin: 30px 0 0; font-family: var(--reading); font-size: clamp(24px, 3.4vw, 32px); font-weight: 500; letter-spacing: .01em; }
+.book__label-zh { margin: 10px 0 0; color: #7c7669; font-family: var(--reading); font-size: 15px; letter-spacing: .04em; }
+.written { margin-top: 46px; }
+.written__title { margin: 0; font-family: var(--reading); font-size: clamp(30px, 4.4vw, 40px); font-weight: 500; letter-spacing: -.015em; line-height: 1.25; }
+.written__byline { margin: 8px 0 0; color: #7c7669; font-family: var(--reading); font-size: 15px; }
+.written__tagline { margin: 26px 0 52px; color: #8b8577; font-size: 11px; letter-spacing: .16em; }
+.written p { margin: 0 0 1.45em; font-family: var(--reading); font-size: clamp(16px, 1.9vw, 17px); line-height: 2.05; }
+.written__kicker { margin-top: 0; font-size: 12px !important; letter-spacing: .14em; line-height: 2 !important; }
+.written__kicker span { color: #7c7669; letter-spacing: .08em; }
+.written__rule { height: 0; margin: 46px 0 42px; border: 0; border-top: 1px solid rgba(44, 40, 32, .16); }
+.written__aside-title { font-size: clamp(19px, 2.3vw, 22px) !important; line-height: 1.75 !important; }
+.written__aside-title em { color: #6d675b; font-style: italic; font-size: .82em; }
+.written__closing { margin-top: 46px; color: #4b463c; font-size: clamp(18px, 2.2vw, 23px) !important; line-height: 1.7 !important; }
+
 @media (max-width: 800px) {
   .feature-bar { width: calc(100% - 40px); min-height: 68px; }
   .feature-bar__label { display: none; }
