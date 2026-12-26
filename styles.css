@@ -12,7 +12,6 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 120px; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-body.dialog-open { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; }
 img { display: block; width: 100%; }
@@ -121,39 +120,6 @@ a.contributor-row:hover .contributor-row__arrow { transform: rotate(45deg); }
 .text-link { display: inline-flex; align-items: center; gap: 19px; padding: 0; border: 0; background: transparent; font-size: 13px; font-weight: 500; cursor: pointer; }
 .arrow-circle { display: inline-grid; width: 39px; height: 39px; place-items: center; border: 1px solid var(--ink); border-radius: 50%; font-size: 18px; transition: .25s; }
 .text-link:hover .arrow-circle { color: white; background: var(--accent); border-color: var(--accent); transform: rotate(45deg); }
-.story-dialog { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; color: var(--ink); background: var(--paper); }
-.story-dialog::backdrop { background: rgba(0,0,0,.65); }
-.story-dialog[open] { animation: dialog-in .35s ease both; }
-.article-shell { min-height: 100%; }
-.article-header { position: sticky; top: 0; z-index: 5; display: flex; height: 78px; align-items: center; justify-content: space-between; padding-inline: 4%; border-bottom: 1px solid var(--line); background: rgba(246,245,241,.95); backdrop-filter: blur(12px); }
-.article-header__label { font-size: 9px; letter-spacing: 2px; }
-.article-close { position: relative; width: 42px; height: 42px; border: 1px solid var(--ink); border-radius: 50%; background: transparent; cursor: pointer; transition: .25s; }
-.article-close span { position: absolute; top: 20px; left: 11px; width: 19px; height: 1px; background: var(--ink); transform: rotate(45deg); }
-.article-close span:last-child { transform: rotate(-45deg); }
-.article-close:hover { background: var(--accent); border-color: var(--accent); transform: rotate(90deg); }
-.article-close:hover span { background: white; }
-.article-hero { padding-block: 80px 60px; text-align: center; }
-.article-hero__meta { display: flex; justify-content: space-between; color: var(--accent); font-size: 9px; font-weight: 600; letter-spacing: 1.7px; }
-.article-hero h2 { max-width: 1050px; margin: 45px auto 16px; font-family: var(--serif); font-size: clamp(52px, 7vw, 100px); font-weight: 500; letter-spacing: -.07em; line-height: 1.25; }
-.article-hero__english { margin: 0 0 35px; color: var(--accent); font-family: var(--display); font-size: clamp(30px, 3.5vw, 48px); font-style: italic; }
-.article-hero__lead { max-width: 640px; margin: 0 auto; color: var(--muted); font-family: var(--serif); font-size: 14px; line-height: 2; }
-.article-byline { display: flex; max-width: 640px; justify-content: space-between; margin: 32px auto 0; padding-top: 17px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; letter-spacing: 1.2px; }
-.article-image { margin-bottom: 0; }
-.article-image img { display: block; width: auto; max-width: 100%; max-height: min(62vw, 680px); margin-inline: auto; }
-.article-image figcaption { padding-top: 12px; color: var(--muted); font-size: 9px; letter-spacing: .6px; }
-.article-body { display: grid; grid-template-columns: .7fr 1.3fr .3fr; gap: 5%; padding-block: 80px 90px; }
-.article-body aside { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; padding-top: 8px; }
-.article-body aside span { margin-top: 18px; color: var(--muted); font-size: 8px; letter-spacing: 1.5px; }
-.article-body aside strong { font-family: var(--serif); font-size: 13px; font-weight: 500; }
-.article-prose { grid-column: 2; }
-.article-prose p { margin: 0 0 29px; font-family: var(--serif); font-size: 16px; line-height: 2.15; text-align: justify; }
-.article-prose p:first-child::first-letter { float: left; margin: 8px 10px 0 0; color: var(--accent); font-family: var(--display); font-size: 70px; line-height: .7; }
-.article-prose blockquote { margin: 50px -10% 50px -12%; padding: 37px 0 37px 40px; border-left: 3px solid var(--accent); color: var(--accent); font-family: var(--serif); font-size: clamp(26px, 3vw, 39px); line-height: 1.65; }
-.article-prose h3 { margin: 46px 0 20px; font-family: var(--serif); font-size: 26px; font-weight: 500; }
-.article-end { padding-block: 60px 90px; border-top: 1px solid var(--line); text-align: center; }
-.article-end > span { color: var(--accent); font-size: 42px; }
-.article-end p { margin: 20px 0 28px; font-family: var(--serif); font-size: 20px; line-height: 1.8; }
-@keyframes dialog-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 1100px) {
   .shell { width: calc(100% - 56px); }
   .hero h1 { font-size: 8.1vw; }
@@ -203,11 +169,6 @@ a.contributor-row:hover .contributor-row__arrow { transform: rotate(45deg); }
   .footer__top { grid-template-columns: 1fr 1fr; }
   .footer__top p { display: none; }
   .footer__credits span:nth-child(2) { display: none; }
-  .article-hero { padding-block: 55px 45px; }
-  .article-body { grid-template-columns: 1fr; padding-block: 55px; }
-  .article-body aside { display: none; }
-  .article-prose { grid-column: 1; max-width: 650px; margin: auto; }
-  .article-prose blockquote { margin-inline: 0; }
 }
 @media (max-width: 540px) {
   .shell { width: calc(100% - 36px); }
@@ -253,17 +214,6 @@ a.contributor-row:hover .contributor-row__arrow { transform: rotate(45deg); }
   .footer__credits span:last-child { display: none; }
   .footer__bottom { gap: 15px; font-size: 7px; }
   .footer__bottom span:last-child { display: none; }
-  .article-header { height: 68px; padding-inline: 18px; }
-  .article-header__label { font-size: 7px; }
-  .article-hero__meta { font-size: 8px; }
-  .article-hero h2 { margin-top: 34px; font-size: 13vw; }
-  .article-hero__english { font-size: 8.5vw; }
-  .article-hero__lead { font-size: 12px; }
-  .article-image { width: 100%; }
-  .article-image img { max-height: 70vw; }
-  .article-image figcaption { padding-inline: 18px; }
-  .article-prose p { font-size: 14px; }
-  .article-prose blockquote { padding-left: 24px; font-size: 25px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
