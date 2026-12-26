@@ -39,12 +39,13 @@
 .part { margin-bottom: 128px; }
 .part > .kicker { margin-top: 24px; }
 .part > .fig { margin-top: 36px; }
-.card { position: relative; margin-top: 26px; padding: clamp(30px, 4.6vw, 52px) clamp(26px, 4.6vw, 50px) clamp(50px, 6vw, 68px); border-radius: 26px; background: var(--card); }
+.card { padding-top: 34px; border-top: 1px solid var(--line); }
+.card .title { margin-top: 0; }
 .title { font-size: clamp(33px, 4.9vw, 50px); font-weight: 500; letter-spacing: -.02em; line-height: 1.14; }
 .title-sub { margin-top: 14px; color: var(--dim); font-size: 15px; }
 .rule { height: 0; margin: 28px 0 30px; border-top: 1px solid rgba(44, 40, 32, .16); }
-.next { position: absolute; bottom: 0; left: 50%; display: grid; width: 54px; height: 54px; place-items: center; border: 1px solid rgba(44, 40, 32, .18); border-radius: 50%; background: #fff; font-size: 19px; transform: translate(-50%, 50%); transition: .25s; }
-.next:hover { transform: translate(-50%, 56%); }
+.next { display: grid; width: 54px; height: 54px; margin: 46px auto 0; place-items: center; border: 1px solid rgba(44, 40, 32, .18); border-radius: 50%; background: transparent; font-size: 19px; transition: .25s; }
+.next:hover { border-color: var(--ink); transform: translateY(5px); }
 
 /* PART 02 引子 */
 .worlds .lead { max-width: 660px; }
@@ -93,7 +94,7 @@
   .top-label { display: none; }
   .flow { width: calc(100% - 40px); padding: 52px 0 84px; }
   .part { margin-bottom: 96px; }
-  .card { padding: 30px 24px 52px; border-radius: 22px; }
+  .card { padding: 26px 0 0; }
   .copy > div { font-size: 15.5px; line-height: 2; }
   .book { margin-bottom: 88px; }
   .end { min-height: 70vh; }
