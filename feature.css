@@ -62,6 +62,11 @@ body.feature-page {
 
 .part__closing { margin: 46px 0 0; padding-left: 4px; color: #4b463c; font-family: var(--reading); font-size: clamp(19px, 2.4vw, 26px); line-height: 1.6; }
 
+.worlds__title { margin: 30px 0 0; font-family: var(--reading); font-size: clamp(40px, 6.2vw, 68px); font-weight: 500; letter-spacing: -.025em; line-height: 1.12; }
+.worlds__title-zh { margin: 20px 0 0; font-family: var(--reading); font-size: clamp(26px, 3.6vw, 40px); font-weight: 500; letter-spacing: .01em; line-height: 1.4; }
+.worlds__label { margin: 28px 0 0; color: #7c7669; font-size: 12px; letter-spacing: .16em; }
+.worlds__intro { margin: 36px 0 0; font-family: var(--reading); font-size: clamp(18px, 2.3vw, 22px); line-height: 1.95; letter-spacing: .01em; }
+
 @media (max-width: 800px) {
   .feature-bar { width: calc(100% - 40px); min-height: 68px; }
   .feature-bar__label { display: none; }
