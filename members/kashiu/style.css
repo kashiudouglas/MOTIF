@@ -39,6 +39,8 @@ img { display: block; width: 100%; }
 .copy > div { margin-top: 1.35em; font-size: 16px; line-height: 2.05; }
 .copy > div:first-child { margin-top: 0; }
 .closing { margin-top: 1.8em; color: #4b463c; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.65; font-style: italic; }
+.zh { display: block; margin-top: 6px; color: var(--dim); font-size: 12px; font-style: normal; font-weight: 400; letter-spacing: .04em; line-height: 1.8; }
+.closing .zh { font-size: 14px; }
 
 /* PART 01 卡片 */
 .part { margin-bottom: 128px; }
@@ -91,6 +93,7 @@ img { display: block; width: 100%; }
 .end { display: flex; min-height: 78vh; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .end-main { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .end .big { margin-top: 0; font-size: clamp(30px, 5vw, 54px); }
+.end .big-zh { margin-top: 0; font-size: clamp(18px, 2.5vw, 24px); }
 .end-small { color: var(--dim); font-size: 14px; }
 .end-foot { margin-top: 72px; color: var(--faint); font-size: 10px; letter-spacing: .2em; }
 
