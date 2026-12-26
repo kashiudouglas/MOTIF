@@ -2,7 +2,7 @@ const stories = {
   film: {
     category: '胶片摄影 / FILM PHOTOGRAPHY', number: 'STORY 01 — 05', title: '把日常，装进取景框', english: 'Life, through a different lens.',
     lead: '当生活被按下快进键，胶片让我重新学习等待。等一束光，等一个瞬间，也等一张照片慢慢显出它本来的模样。',
-    author: '文字与摄影 / 林知夏', read: '6 MIN READ · 2026.12', image: '/images/film.jpg', alt: '桌面上的黑色相机与摄影镜头', caption: '一台旧相机，几卷胶片，以及随时准备出发的好奇心。', motif: '光影、街道、慢生活',
+    author: '文字与摄影 / 林知夏', read: '6 MIN READ · 2026.12', image: './images/film.jpg', alt: '桌面上的黑色相机与摄影镜头', caption: '一台旧相机，几卷胶片，以及随时准备出发的好奇心。', motif: '光影、街道、慢生活',
     prose: `
       <p>第一次认真拿起相机，是在一个再普通不过的周末。没有目的地，也没有拍摄清单，我只是沿着熟悉的路慢慢走。阳光落在旧楼的墙面上，修车铺的门口躺着一只猫，水果摊的红色塑料棚把每个人的脸都映得暖暖的。</p>
       <p>过去，这些画面常常从眼前滑走。但当我开始拍照，平凡的一天忽然有了许多值得停留的片刻。摄影并没有改变世界，它只是改变了我看世界的方式。</p>
@@ -17,7 +17,7 @@ const stories = {
   vinyl: {
     category: '黑胶音乐 / VINYL CULTURE', number: 'STORY 02 — 05', title: '唱针落下，时间慢了下来', english: 'For the love of listening.',
     lead: '算法总能猜中下一首歌，但一张唱片教会我的，是不急着跳到下一首。让音乐按它原本的顺序发生。',
-    author: '文字 / 周以安', read: '5 MIN READ · 2026.12', image: '/images/vinyl.jpg', alt: '唱片店中排列紧密的黑胶唱片', caption: '在唱片架之间慢慢寻找，也是听音乐的一部分。', motif: '唱片、现场、城市声音',
+    author: '文字 / 周以安', read: '5 MIN READ · 2026.12', image: './images/vinyl.jpg', alt: '唱片店中排列紧密的黑胶唱片', caption: '在唱片架之间慢慢寻找，也是听音乐的一部分。', motif: '唱片、现场、城市声音',
     prose: `
       <p>我收藏的第一张黑胶并不稀有，封套边角还有一点磨损。买下它，是因为想起了高中时常听的一首歌。回家后，我笨拙地放下唱针，熟悉的旋律伴着轻微的底噪响起，房间好像突然变成了另一个年代。</p>
       <p>黑胶没有让声音变得更完美，却让听音乐这件事重新变得完整。我会认真看封面，读内页的名字，也会坐下来，从 A 面一直听到 B 面。</p>
@@ -32,7 +32,7 @@ const stories = {
   reading: {
     category: '独立阅读 / READING', number: 'STORY 03 — 05', title: '在书页之间，留一会儿', english: 'Notes between the pages.',
     lead: '有些书并不提供答案，只是替我们保存一个问题。等到某一天重读，才发现自己也成为了故事的一部分。',
-    author: '文字 / 许青', read: '5 MIN READ · 2026.12', image: '/images/reading.jpg', alt: '窗边一字排开、带着不同阅读痕迹的书', caption: '一本读过的书，也保存着阅读它时的自己。', motif: '书籍、文字、独立书店',
+    author: '文字 / 许青', read: '5 MIN READ · 2026.12', image: './images/reading.jpg', alt: '窗边一字排开、带着不同阅读痕迹的书', caption: '一本读过的书，也保存着阅读它时的自己。', motif: '书籍、文字、独立书店',
     prose: `
       <p>我的床头总放着两三本没有读完的书。一本小说，一本随笔，还有一本不知道什么时候才会翻完的厚重社科。以前我会为这种「未完成」感到内疚，现在却觉得，阅读本来就不需要按照统一的节奏发生。</p>
       <p>有些故事适合一口气读完，有些句子却需要在心里停留很久。书本给了我一种自由：可以暂时离开眼前的生活，也可以在任何时候回来。</p>
@@ -47,7 +47,7 @@ const stories = {
   coffee: {
     category: '咖啡生活 / SLOW COFFEE', number: 'STORY 04 — 05', title: '一杯咖啡里的生活刻度', english: 'A slower start to the day.',
     lead: '磨豆、注水、等待。短短几分钟里，世界的音量慢慢降低，一天的轮廓也逐渐清晰。',
-    author: '文字 / 陈屿', read: '4 MIN READ · 2026.12', image: '/images/coffee.jpg', alt: '三位朋友拿着不同咖啡轻轻碰杯', caption: '咖啡让普通的早晨，有了可以期待的仪式。', motif: '咖啡、手作、好设计',
+    author: '文字 / 陈屿', read: '4 MIN READ · 2026.12', image: './images/coffee.jpg', alt: '三位朋友拿着不同咖啡轻轻碰杯', caption: '咖啡让普通的早晨，有了可以期待的仪式。', motif: '咖啡、手作、好设计',
     prose: `
       <p>起初喝咖啡，只是为了让困意退后一点。后来偶然喝到一杯带着明显柑橘香气的手冲，我才知道，原来咖啡不只是苦。那杯咖啡像一个小小的入口，让我开始好奇产地、处理法和烘焙背后的故事。</p>
       <p>现在，我的书架上多了几本咖啡笔记，厨房一角也慢慢被滤杯、手冲壶和磨豆机占领。朋友笑我太讲究，但这份讲究，恰恰是我留给自己的松弛。</p>
@@ -62,7 +62,7 @@ const stories = {
   city: {
     category: '城市散步 / CITY WALKS', number: 'STORY 05 — 05', title: '用脚步，重新认识一座城', english: 'Take the long way home.',
     lead: '地图总能算出最快的路线，但一座城市真正迷人的部分，往往藏在那些需要绕一点路才能抵达的地方。',
-    author: '文字与摄影 / 江然', read: '5 MIN READ · 2026.12', image: '/images/city.jpg', alt: '高楼之间延伸的城市街道与黄色出租车', caption: '离开最短路线，城市才会露出规划之外的表情。', motif: '街道、建筑、城市观察',
+    author: '文字与摄影 / 江然', read: '5 MIN READ · 2026.12', image: './images/city.jpg', alt: '高楼之间延伸的城市街道与黄色出租车', caption: '离开最短路线，城市才会露出规划之外的表情。', motif: '街道、建筑、城市观察',
     prose: `
       <p>我习惯在周末选一站提前下车，再慢慢走回家。没有非去不可的地标，也不查评分最高的店。只是沿着街道往前，在感兴趣的路口转弯，让脚步代替搜索框做决定。</p>
       <p>这样走过几次之后，我才发现熟悉的通勤路线之外，还有修表铺、老理发店、开在居民楼下的花店，以及傍晚会把整条街染成金色的树。</p>
