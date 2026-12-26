@@ -600,23 +600,3 @@ p.text {
 /* MOTIF 合集入口 */
 .menu a.motif-back { color: #e9c37f; border-bottom-color: transparent; }
 .menu a.motif-back:hover { border-bottom-color: #e9c37f; }
-
-/* ---------- 13. 字号放大（可读性调整） ---------- */
-body { font-size: 17px; }
-.menu a { font-size: 16px; }
-h2 { font-size: 30px; }
-.sub, p.text { font-size: 16px; }
-.card h3, .role h3, .world h3 { font-size: 20px; }
-.card p, .role p, .world .body p, .chip, .path span, .word span, .form label { font-size: 15px; }
-.meta, .data span, .world .where, .foot, .foot .line { font-size: 13px; }
-.data b { font-size: 22px; }
-.hero .say { font-size: 18px; }
-
-@media (max-width: 700px) {
-  body { font-size: 16px; }
-  .menu a { font-size: 14px; }
-  h2 { font-size: 24px; }
-  .card h3, .role h3, .world h3 { font-size: 18px; }
-  .card p, .role p, .world .body p, .chip, .path span, .word span { font-size: 14.5px; }
-  .hero .say { font-size: 16px; }
-}

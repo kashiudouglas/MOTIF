@@ -19,7 +19,7 @@ img { display: block; width: 100%; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 ::selection { color: var(--paper); background: var(--accent); }
-.shell { width: min(1380px, calc(100% - 96px)); margin-inline: auto; }
+.shell { width: min(1480px, calc(100% - 80px)); margin-inline: auto; }
 .skip-link { position: fixed; top: 10px; left: 10px; z-index: 1000; padding: 10px 16px; background: var(--ink); color: white; transform: translateY(-160%); }
 .skip-link:focus { transform: translateY(0); }
 .site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: rgba(246,245,241,.94); backdrop-filter: blur(12px); }
@@ -66,8 +66,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .collection-grid { display: grid; grid-template-columns: repeat(12, 1fr); align-items: start; column-gap: 25px; row-gap: 105px; }
 .interest-card { min-width: 0; scroll-margin-top: 125px; }
 .interest-card--lines { grid-column: 1 / 8; }
-.interest-card--second { grid-column: 9 / 13; margin-top: 145px; }
-.interest-card--third { grid-column: 1 / 5; }
+.interest-card--second { grid-column: 8 / 13; margin-top: 145px; }
+.interest-card--third { grid-column: 1 / 6; }
 .interest-card--fourth { grid-column: 6 / 13; margin-top: 105px; }
 .interest-card--fifth { grid-column: 3 / 11; }
 .interest-card a { display: block; }
