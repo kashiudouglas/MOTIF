@@ -3,7 +3,7 @@ const stories = {
     category: '阅读与书写 / READING & WRITING', number: 'STORY 01 — 05', title: 'BETWEEN THE LINES',
     english: 'Somewhere between words and silence.',
     lead: '在言语与沉默之间。',
-    author: '文字 / kashiu', read: '阅读约 5 分钟 · 2026.12', image: './images/between-lines.jpg', alt: '钢笔尖在纸面书写', caption: '字里行间，保存那些没有说出口的感受。', motif: '阅读、书写、安静的表达',
+    author: '文字 / kashiu', read: '阅读约 5 分钟 · 2026.12', image: './images/between-lines.jpg', alt: '叠放的手写旧信件', caption: '字里行间，保存那些没有说出口的感受。', motif: '阅读、书写、安静的表达',
     prose: `
       <p>并不是每一种感受，都适合立刻说出口。有些想法来得太轻，像书页翻动时的声音；有些情绪又太复杂，找不到一句刚刚好的话。于是我把它们留在纸上，等自己慢慢读懂。</p>
       <p>书写不需要一个正式的开始。可以是一句没有写完的话，是书页旁边的一行批注，也可以是日记里只有日期的一页。文字接住的，往往不是重要的事情，而是那些稍不注意就会消失的瞬间。</p>
