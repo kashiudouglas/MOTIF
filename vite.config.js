@@ -14,6 +14,7 @@ export default defineConfig({
         zhangsunShaoboSystem: resolve(__dirname, 'members/z/system.html'),
         zhangsunShaoboJoin: resolve(__dirname, 'members/z/join.html'),
         kouwenjun: resolve(__dirname, 'members/kw/index.html'),
+        liwenhui: resolve(__dirname, 'members/l/index.html'),
       },
     },
   },
