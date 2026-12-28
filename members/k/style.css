@@ -120,6 +120,9 @@ img { display: block; width: 100%; }
 .end .big { margin-top: 0; font-size: clamp(30px, 5vw, 54px); }
 .end .big-zh { margin-top: 0; font-size: clamp(18px, 2.5vw, 24px); }
 .end-small { color: var(--dim); font-size: 14px; }
+/* 结尾页的 PART 04 小标签：只做结构标记，不抢主句 */
+.end .end-index { margin: 0 0 12px; color: var(--faint); font-size: 10px; font-weight: 400; letter-spacing: .2em; }
+.end .end-index .zh { margin-top: 8px; font-size: 11px; }
 .end-foot { margin-top: 72px; color: var(--faint); font-size: 10px; letter-spacing: .2em; }
 
 /* 本页只做桌面端，未写平板/手机的响应式覆盖 */
