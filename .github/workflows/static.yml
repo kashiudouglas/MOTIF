@@ -1,4 +1,5 @@
-# Simple workflow for deploying static content to GitHub Pages
+# 部署流程：推送到 main 后自动构建并发布到 GitHub Pages
+# 线上地址：https://kashiudouglas.github.io/MOTIF/
 name: Deploy static content to Pages
 
 on:
@@ -29,23 +30,30 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      # 1. 拉取仓库代码
       - name: Checkout
         uses: actions/checkout@v4
+      # 2. 准备 Node 环境（用 npm 缓存加速）
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+      # 3. 按 package-lock.json 安装依赖
       - name: Install dependencies
         run: npm ci
+      # 4. 执行 vite build，产物输出到 dist/
       - name: Build site
         run: npm run build
+      # 5. 读取仓库的 Pages 配置
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      # 6. 把 dist 打包成 Pages 可发布的产物
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # 7. 正式发布；这一步的 page_url 就是最终网址
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
+    <!-- 页面基础信息：编码、移动端视口、搜索摘要、主题色、标题 -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="字里行间：kashiu 关于阅读、书写与成长的个人专题。" />
@@ -9,20 +10,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+    <!-- 本页专属样式，只作用于这个专题（不会和首页、其他成员的样式打架） -->
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body class="feature">
+    <!-- 顶栏：左侧品牌回首页（../../）、中间专题名、右侧"返回合集" -->
     <div class="top">
       <a class="brand" href="../../">MOTIF<i>.</i></a>
       <div class="top-label">BETWEEN THE LINES / 字里行间</div>
       <a class="back" href="../../#collection">返回合集 <span>↗</span></a>
     </div>
 
+    <!-- 正文容器：整页自上而下是一条长屏，四个 PART 依次排列 -->
     <div class="flow">
+      <!-- PART 01 引言：标题 + 自己的四段话 + 一句收尾。
+           英文下面紧跟的 <span class="zh"> 是中文注释，全页统一这么写 -->
       <div class="part" id="part-01">
         <div class="index">PART 01 — INTRODUCTION<span class="zh">第一部分 — 引言</span></div>
         <div class="kicker">BEYOND THE WORDS / 文字之外</div>
 
+        <!-- 引言卡片：大标题、副标题、分隔线、正文；右下角箭头跳到 PART 02 -->
         <div class="card">
           <div class="title">More than words.</div>
           <div class="big-zh">不止于文字。</div>
@@ -41,6 +48,7 @@
         <div class="closing">I began with words, but grew beyond them.<span class="zh">我从文字开始，却在文字之外不断成长。</span></div>
       </div>
 
+      <!-- PART 02 引子：说明下面四个"书"都是什么 -->
       <div class="part worlds" id="part-02">
         <div class="index">PART 02 — THE WORLDS IN WORDS<span class="zh">第二部分 — 文字中的世界</span></div>
         <div class="big">A World Between Pages.</div>
@@ -49,6 +57,7 @@
         <div class="lead">有些文字带我走进陌生的世界，有些让我重新认识熟悉的事物。它们有不同面貌，也留下不同的痕迹。</div>
       </div>
 
+      <!-- 书 01《局外人》：左图右文；.head 是通栏标题，.fig 是书影，.side 是作者与短句，.text 是读后感 -->
       <div class="book" id="book-01">
         <div class="head">
           <div class="index">PART 02 · BOOKS · 01<span class="zh">第二部分 · 书籍 · 第一篇</span></div>
@@ -76,6 +85,7 @@
         </div>
       </div>
 
+      <!-- 书 02《小王子》：加 .flip 让图和文左右对调，避免四篇长得一样 -->
       <div class="book flip" id="book-02">
         <div class="head">
           <div class="index">PART 02 · BOOKS · 02<span class="zh">第二部分 · 书籍 · 第二篇</span></div>
@@ -98,6 +108,7 @@
         </div>
       </div>
 
+      <!-- 书 03《蛊真人》：左图右文 -->
       <div class="book" id="book-03">
         <div class="head">
           <div class="index">PART 02 · BOOKS · 03<span class="zh">第二部分 · 书籍 · 第三篇</span></div>
@@ -123,6 +134,7 @@
         </div>
       </div>
 
+      <!-- 书 04《飞鸟集》：加 .flip 左右对调 -->
       <div class="book flip" id="book-04">
         <div class="head">
           <div class="index">PART 02 · BOOKS · 04<span class="zh">第二部分 · 书籍 · 第四篇</span></div>
@@ -145,6 +157,7 @@
         </div>
       </div>
 
+      <!-- PART 03 自己的文字：从"读别人"过渡到"写自己" -->
       <div class="part outro" id="part-03">
         <div class="index">PART 03 — MY OWN WORDS<span class="zh">第三部分 — 我的文字</span></div>
         <div class="big">Becoming.</div>
@@ -156,6 +169,7 @@
         </div>
       </div>
 
+      <!-- PART 04 结尾：纯文字的结束页，靠留白收住，不放图 -->
       <div class="end" id="part-04">
         <div class="end-main">
           <div class="big">And the story goes on.</div>

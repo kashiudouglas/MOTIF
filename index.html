@@ -1,34 +1,44 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
+    <!-- 基础信息：编码、移动端视口、搜索摘要、浏览器主题色、页面标题 -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="MOTIF 是一个开放式的兴趣合集，记录不同的兴趣、视角、灵感与表达。" />
     <meta name="theme-color" content="#f6f5f1" />
     <title>MOTIF — We are what we love.</title>
+    <!-- 字体：DM Sans（正文/标签）、Instrument Serif（英文斜体大字）、Noto Serif SC（中文衬线） -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!-- 全站样式表 -->
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <!-- 无障碍跳转链接：键盘用户按 Tab 可直接跳到正文，平时藏在屏幕外 -->
     <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+    <!-- 页头：品牌 + 期号 + 导航，滚动时吸顶 -->
     <header class="site-header">
       <div class="shell site-header__inner">
+        <!-- 品牌名 + 期号，点击回到页面顶部 -->
         <div class="brand-lockup">
           <a class="brand" href="#home" aria-label="MOTIF 首页">MOTIF<span>.</span></a>
           <span class="header-issue">ISSUE 001 — 2026</span>
         </div>
+        <!-- 主导航：三个锚点；data-nav 供 main.js 判断当前滚动到哪一段 -->
         <nav class="main-nav" aria-label="主要导航">
           <a class="nav-link" href="#collection" data-nav="collection">INDEX</a>
           <a class="nav-link" href="#about" data-nav="about">ABOUT</a>
           <a class="nav-link" href="#contributors" data-nav="contributors">CONTRIBUTORS</a>
         </nav>
+        <!-- 移动端汉堡按钮，aria-expanded 由 main.js 切换 -->
         <button class="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false"><span></span><span></span></button>
       </div>
     </header>
 
     <main id="main-content">
+      <!-- 01 首屏 Hero：大标题 + 中英副线 + 宽幅配图 + 卷期说明 -->
       <section class="hero shell" id="home" aria-labelledby="hero-title">
         <p class="eyebrow"><span></span> AN OPEN COLLECTION OF INTERESTS</p>
         <h1 id="hero-title">We are what <em>we love.</em></h1>
@@ -43,6 +53,7 @@
         <div class="hero__caption"><span>VOL. 01 / DECEMBER 2026</span><a href="#about">SCROLL TO EXPLORE <span>↓</span></a></div>
       </section>
 
+      <!-- 02 介绍：说明这本"杂志"是什么，左侧编号标签 + 中间标题 + 右侧正文 -->
       <section class="introduction shell" id="about" aria-labelledby="introduction-title">
         <div class="section-label"><span>01</span> INTRODUCTION</div>
         <h2 id="introduction-title">MOTIF is a space for things <em>we find meaningful.</em></h2>
@@ -52,6 +63,7 @@
         </div>
       </section>
 
+      <!-- 03 合集：所有成员的专题卡片，网格按 12 栏排布，每期固定 05 个位置 -->
       <section class="collection" id="collection" aria-labelledby="collection-title">
         <div class="shell">
           <div class="section-topline"><div class="section-label"><span>02</span> COLLECTION</div><span>05 SPACES · ONE OPEN COLLECTION</span></div>
@@ -59,6 +71,8 @@
             <h2 id="collection-title">A collection of<br /><em>things we love.</em></h2>
           </div>
           <div class="collection-grid">
+            <!-- 卡片通用结构：__image 封面图 + 序号 + 箭头 / __category 分类 / h3 标题 / p 一句话简介 / __more 进入入口 -->
+            <!-- 01 kashiu · 字里行间 —— 整块 <a> 包住，点击卡片任意处进入专题页 -->
             <article class="interest-card interest-card--lines" id="topic-lines">
               <a href="./members/k/" aria-label="打开 kashiu 的专题页：BETWEEN THE LINES 字里行间">
                 <div class="interest-card__image"><img src="./home/between-lines.jpg" alt="叠放的手写旧信件" /><span class="interest-card__number">01 / 05</span><span class="interest-card__open">↗</span></div>
@@ -66,6 +80,7 @@
                 <h3>BETWEEN THE LINES<br />字里行间</h3><p>Somewhere between words and silence.<br />在言语与沉默之间，写下那些安静却真实的感受。</p><span class="interest-card__more">READ / 阅读全文 <span>↗</span></span>
               </a>
             </article>
+            <!-- 02 李文慧 · 爱好志（封面是纯文字排版图，等有实拍图再替换 li-wenhui.jpg 即可） -->
             <article class="interest-card interest-card--second" id="topic-hobby">
               <a href="./members/l/" aria-label="打开李文慧的专题网页：爱好志">
                 <div class="interest-card__image"><img src="./home/li-wenhui.jpg" alt="橙红色封面上以衬线字体排着「爱好志」" /><span class="interest-card__number">02 / 05</span><span class="interest-card__open">↗</span></div>
@@ -73,10 +88,12 @@
                 <h3>A PERSONAL ISSUE<br />爱好志</h3><p>What I love, and how I spend my time.<br />喜欢的东西，不需要很厉害。</p><span class="interest-card__more">OPEN / 进入专题 <span>↗</span></span>
               </a>
             </article>
+            <!-- 03 空位：还没人认领，保留虚线/留白占位，不带链接 -->
             <article class="interest-card interest-card--third interest-card--empty" aria-label="第三个专题位置，等待成员提供内容">
               <div class="interest-card__image interest-card__placeholder"><span class="interest-card__number">03 / 05</span><span class="interest-card__placeholder-label">UNWRITTEN<br />等待主题</span></div>
               <div class="interest-card__category"><span>UNTITLED / 主题待定</span><span>留白占位</span></div>
             </article>
+            <!-- 04 长孙少波 · 崩坏：星穹铁道 -->
             <article class="interest-card interest-card--fourth" id="topic-starrail">
               <a href="./members/z/" aria-label="打开长孙少波的专题网页：崩坏：星穹铁道">
                 <div class="interest-card__image"><img src="./home/star-rail.jpg" alt="宇宙地平线上，星穹铁道的角色们一起升空" /><span class="interest-card__number">04 / 05</span><span class="interest-card__open">↗</span></div>
@@ -84,6 +101,7 @@
                 <h3>HONKAI: STAR RAIL<br />崩坏：星穹铁道</h3><p>May this journey lead us starward.<br />愿此行，终抵群星。</p><span class="interest-card__more">OPEN / 进入专题 <span>↗</span></span>
               </a>
             </article>
+            <!-- 05 寇文俊 · 超凡蜘蛛侠 -->
             <article class="interest-card interest-card--fifth" id="topic-spiderman">
               <a href="./members/kw/" aria-label="打开寇文俊的专题网页：超凡蜘蛛侠">
                 <div class="interest-card__image"><img src="./home/spider-man.jpg" alt="城市钢铁结构间荡跃的超凡蜘蛛侠" /><span class="interest-card__number">05 / 05</span><span class="interest-card__open">↗</span></div>
@@ -92,10 +110,12 @@
               </a>
             </article>
           </div>
+          <!-- 合集底部的一句收尾语 -->
           <p class="collection__footnote">There is no right way to be curious.</p>
         </div>
       </section>
 
+      <!-- 04 成员名单：左侧标题 + 右侧名单；有内容的行是链接，点击会滚动到上面对应的卡片（#topic-*） -->
       <section class="contributors shell" id="contributors" aria-labelledby="contributors-title">
         <div class="contributors__heading">
           <div class="section-label"><span>03</span> CONTRIBUTORS</div>
@@ -112,6 +132,7 @@
       </section>
     </main>
 
+    <!-- 页脚：品牌 + 一句说明 + 回到顶部，再往下是版权与制作信息三行 -->
     <footer class="site-footer">
       <div class="shell">
         <div class="footer__top"><a class="brand" href="#home">MOTIF<span>.</span></a><p>An open collection of interests.<br />不同的兴趣，不同的视角。</p><a class="back-to-top" href="#home">BACK TO TOP <span>↑</span></a></div>
@@ -120,6 +141,7 @@
       </div>
     </footer>
 
+    <!-- 交互脚本：移动端菜单开合 + 滚动时导航高亮 -->
     <script type="module" src="/main.js"></script>
   </body>
 </html>

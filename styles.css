@@ -1,3 +1,7 @@
+/* =========================================================
+   01 全局变量
+   全站配色与字体都从这里取，改一处全站生效
+   ========================================================= */
 :root {
   --paper: #f6f5f1;
   --collection: #eeede8;
@@ -9,6 +13,9 @@
   --display: 'Instrument Serif', 'Times New Roman', serif;
   --sans: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
+/* =========================================================
+   02 基础重置与通用规则
+   ========================================================= */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 120px; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
@@ -19,9 +26,15 @@ img { display: block; width: 100%; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 ::selection { color: var(--paper); background: var(--accent); }
+/* 版心：最宽 1480px，两侧各留 40px；所有区块共用，保证左右对齐 */
 .shell { width: min(1480px, calc(100% - 80px)); margin-inline: auto; }
+/* 无障碍跳转链接：默认藏在屏幕上方，Tab 聚焦时滑下来 */
 .skip-link { position: fixed; top: 10px; left: 10px; z-index: 1000; padding: 10px 16px; background: var(--ink); color: white; transform: translateY(-160%); }
 .skip-link:focus { transform: translateY(0); }
+/* =========================================================
+   03 页头与导航
+   吸顶 + 半透明模糊；桌面横向导航，800px 以下变汉堡菜单
+   ========================================================= */
 .site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: rgba(246,245,241,.94); backdrop-filter: blur(12px); }
 .site-header__inner { display: flex; height: 94px; align-items: center; justify-content: space-between; }
 .brand-lockup { display: flex; flex-direction: column; gap: 8px; }
@@ -34,6 +47,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
 .menu-toggle { display: none; width: 40px; height: 40px; padding: 10px 5px; border: 0; background: transparent; cursor: pointer; }
 .menu-toggle span { display: block; width: 28px; height: 1px; margin: 6px 0; background: var(--ink); transition: transform .25s; }
+/* =========================================================
+   04 首屏 Hero
+   大标题用 clamp 随视口缩放；配图固定 2.25:1，hover 轻微放大
+   ========================================================= */
 .hero { padding-block: 66px 45px; }
 .eyebrow { display: flex; align-items: center; gap: 11px; margin: 0 0 34px; font-size: 9px; font-weight: 600; letter-spacing: 2px; }
 .eyebrow > span { width: 29px; height: 2px; background: var(--accent); }
@@ -49,13 +66,23 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .hero__caption { display: flex; justify-content: space-between; padding-top: 17px; color: var(--muted); font-size: 9px; font-weight: 500; letter-spacing: 1.4px; }
 .hero__caption a { display: flex; align-items: center; gap: 20px; color: var(--ink); }
 .hero__caption a span { color: var(--accent); font-size: 16px; }
+/* 通用小标签：圆圈编号 + 英文小字，各区块左上角复用 */
 .section-label { display: flex; align-items: center; gap: 11px; font-size: 9px; font-weight: 600; letter-spacing: 1.7px; }
 .section-label > span { display: inline-grid; width: 27px; height: 27px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font-size: 9px; letter-spacing: 0; }
+/* =========================================================
+   05 介绍区
+   三栏：编号标签 / 主张标题 / 说明正文
+   ========================================================= */
 .introduction { display: grid; grid-template-columns: .46fr 1.35fr .75fr; gap: 5%; align-items: start; padding-block: 112px 118px; border-top: 1px solid var(--line); }
 .introduction h2 { margin: -9px 0 0; font-size: clamp(39px, 4.25vw, 61px); font-weight: 500; letter-spacing: -.055em; line-height: 1.13; }
 .introduction h2 em { color: var(--accent); font-family: var(--display); font-weight: 400; }
 .introduction__copy { padding-top: 1px; }
 .introduction__copy p { margin: 0 0 16px; color: var(--muted); font-family: var(--serif); font-size: 12px; line-height: 2; }
+/* =========================================================
+   06 合集区
+   12 栏网格 + 错位排布：每张卡片用 --lines/--second/--third/--fourth/--fifth
+   指定占据的栏位和上边距，形成杂志式的非对称节奏
+   ========================================================= */
 .collection { padding-block: 108px 105px; background: var(--collection); }
 .section-topline { display: flex; align-items: center; justify-content: space-between; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
 .section-topline > span { color: var(--muted); font-size: 8px; letter-spacing: 1.5px; }
@@ -64,6 +91,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .collection__heading h2 em { color: var(--accent); font-family: var(--display); font-weight: 400; }
 .collection__heading > p { margin: 0 0 6px; color: var(--muted); font-family: var(--serif); font-size: 12px; line-height: 2; }
 .collection-grid { display: grid; grid-template-columns: repeat(12, 1fr); align-items: start; column-gap: 25px; row-gap: 105px; }
+/* 单张卡片：--xxx 控制占位栏与错位高度；卡片数量变了只改这几行 */
 .interest-card { min-width: 0; scroll-margin-top: 125px; }
 .interest-card--lines { grid-column: 1 / 8; }
 .interest-card--second { grid-column: 8 / 13; margin-top: 145px; }
@@ -71,9 +99,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .interest-card--fourth { grid-column: 6 / 13; margin-top: 105px; }
 .interest-card--fifth { grid-column: 3 / 11; }
 .interest-card a { display: block; }
+/* 封面图容器：圆角裁切，内部图片 hover 放大 3.5% */
 .interest-card__image { position: relative; overflow: hidden; border-radius: 4px; background: #d7d3c9; }
 .interest-card__image img { display: block; width: 100%; height: auto; max-height: 76vh; object-fit: cover; transition: transform .7s cubic-bezier(.22,.61,.36,1), filter .4s; }
 .interest-card--lines .interest-card__image img { object-position: center 44%; }
+/* 空位占位：没有内容时用虚线框 + "等待主题"文字，并给每个位置单独定比例 */
 .interest-card__placeholder { display: grid; place-items: center; border: 1px solid var(--line); background: transparent; }
 .interest-card--second .interest-card__placeholder { aspect-ratio: .88 / 1; }
 .interest-card--third .interest-card__placeholder { aspect-ratio: .98 / 1; }
@@ -83,22 +113,31 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .interest-card__placeholder-label { color: var(--muted); font-size: 9px; letter-spacing: 2px; line-height: 2.2; text-align: center; }
 .interest-card--empty .interest-card__category { color: var(--muted); }
 .interest-card a:hover .interest-card__image img { transform: scale(1.035); }
+/* 封面上的两枚浮层：左上序号、右下圆形箭头 */
 .interest-card__number { position: absolute; top: 15px; left: 15px; padding: 7px 9px; border-radius: 2px; background: var(--paper); font-size: 8px; font-weight: 600; letter-spacing: 1px; }
 .interest-card__open { position: absolute; right: 15px; bottom: 15px; display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: var(--paper); font-size: 19px; transition: color .25s, background .25s, transform .25s; }
 .interest-card a:hover .interest-card__open { color: white; background: var(--accent); transform: rotate(45deg); }
+/* 卡片底部信息：分类 / 标题 / 一句话简介 / 进入入口 */
 .interest-card__category { display: flex; justify-content: space-between; gap: 15px; margin-top: 18px; color: var(--accent); font-size: 8px; font-weight: 600; letter-spacing: 1.1px; }
 .interest-card__category span:last-child { color: var(--muted); font-size: 7px; white-space: nowrap; }
+/* 卡片标题与简介：标题用中文衬线，简介限宽防止一行太长 */
 .interest-card h3 { margin: 14px 0 11px; font-family: var(--serif); font-size: 31px; font-weight: 500; letter-spacing: -.045em; line-height: 1.5; }
 .interest-card--lines h3, .interest-card--fourth h3, .interest-card--fifth h3 { font-size: 38px; }
 .interest-card p { max-width: 510px; margin: 0; color: var(--muted); font-family: var(--serif); font-size: 11px; line-height: 1.9; }
 .interest-card__more { display: flex; align-items: center; justify-content: space-between; margin-top: 23px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 8px; font-weight: 600; letter-spacing: 1.4px; }
 .interest-card__more span { color: var(--accent); font-size: 15px; }
+/* 合集收尾语：英文斜体大字，居中 */
 .collection__footnote { margin: 105px 0 0; text-align: center; color: var(--accent); font-family: var(--display); font-size: 32px; font-style: italic; }
+/* =========================================================
+   07 成员名单
+   左标题 + 右列表；每行是一格网格，hover 时整行左移高亮
+   ========================================================= */
 .contributors { display: grid; grid-template-columns: .72fr 1.28fr; gap: 9%; padding-block: 120px; }
 .contributors__heading h2 { margin: 28px 0 25px; font-size: clamp(49px, 5.2vw, 75px); font-weight: 500; letter-spacing: -.065em; line-height: 1.05; }
 .contributors__heading h2 em { color: var(--accent); font-family: var(--display); font-weight: 400; }
 .contributors__heading > p { margin: 0; color: var(--muted); font-family: var(--serif); font-size: 12px; line-height: 2; }
 .contributor-list { border-top: 1px solid var(--ink); }
+/* 名单行：编号 / 姓名 / 兴趣 / 角色 / 箭头；只有可点的行才有 hover 效果 */
 .contributor-row { display: grid; grid-template-columns: 35px 1.25fr .8fr .85fr 24px; gap: 12px; align-items: center; min-height: 100px; border-bottom: 1px solid var(--line); transition: padding .25s, background .25s; }
 a.contributor-row:hover { padding-inline: 12px; background: #eeece6; }
 .contributor-row--empty { color: var(--muted); }
@@ -109,6 +148,10 @@ a.contributor-row:hover { padding-inline: 12px; background: #eeece6; }
 .contributor-row__role { color: var(--muted); font-size: 10px; }
 .contributor-row__arrow { justify-self: end; color: var(--accent); font-size: 18px; transition: transform .25s; }
 a.contributor-row:hover .contributor-row__arrow { transform: rotate(45deg); }
+/* =========================================================
+   08 页脚
+   三行：品牌与标语 / 制作信息 / 版权
+   ========================================================= */
 .site-footer { padding-block: 58px 25px; border-top: 1px solid var(--line); }
 .footer__top { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: start; }
 .footer__top .brand { font-size: 48px; }
@@ -118,6 +161,12 @@ a.contributor-row:hover .contributor-row__arrow { transform: rotate(45deg); }
 .back-to-top:hover span { color: white; background: var(--ink); transform: translateY(-4px); }
 .footer__credits { display: flex; justify-content: space-between; margin-top: 62px; padding-block: 18px; border-block: 1px solid var(--line); color: var(--muted); font-size: 8px; letter-spacing: 1.2px; }
 .footer__bottom { display: flex; justify-content: space-between; padding-top: 22px; color: var(--muted); font-size: 8px; letter-spacing: 1.1px; }
+/* =========================================================
+   09 通用按钮 & 早期弹窗样式
+   .text-link / .arrow-circle 是"文字 + 圆形箭头"按钮；
+   .story-dialog 这一组是早期"在弹窗里读专题"的方案，现在专题都改成了
+   独立页面（members/…），这部分目前没有页面在用，确认不要可整段删除
+   ========================================================= */
 .text-link { display: inline-flex; align-items: center; gap: 19px; padding: 0; border: 0; background: transparent; font-size: 13px; font-weight: 500; cursor: pointer; }
 .arrow-circle { display: inline-grid; width: 39px; height: 39px; place-items: center; border: 1px solid var(--ink); border-radius: 50%; font-size: 18px; transition: .25s; }
 .text-link:hover .arrow-circle { color: white; background: var(--accent); border-color: var(--accent); transform: rotate(45deg); }
@@ -153,7 +202,13 @@ a.contributor-row:hover .contributor-row__arrow { transform: rotate(45deg); }
 .article-end { padding-block: 60px 90px; border-top: 1px solid var(--line); text-align: center; }
 .article-end > span { color: var(--accent); font-size: 42px; }
 .article-end p { margin: 20px 0 28px; font-family: var(--serif); font-size: 20px; line-height: 1.8; }
+/* 弹窗进场动画：从下方 16px 淡入 */
 @keyframes dialog-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+/* =========================================================
+   10 响应式
+   ≤1100px 收窄版心与字号；≤800px 导航变汉堡菜单；
+   ≤540px 卡片改单列错位
+   ========================================================= */
 @media (max-width: 1100px) {
   .shell { width: calc(100% - 56px); }
   .hero h1 { font-size: 8.1vw; }
@@ -167,6 +222,7 @@ a.contributor-row:hover .contributor-row__arrow { transform: rotate(45deg); }
   .contributor-row__role { display: none; }
 }
 @media (max-width: 800px) {
+  /* 手机/窄屏：导航收进汉堡，区块改单列 */
   html { scroll-padding-top: 92px; }
   .shell { width: calc(100% - 40px); }
   .site-header__inner { height: 74px; }
@@ -210,6 +266,7 @@ a.contributor-row:hover .contributor-row__arrow { transform: rotate(45deg); }
   .article-prose blockquote { margin-inline: 0; }
 }
 @media (max-width: 540px) {
+  /* 小屏手机：卡片改为纵向堆叠，2/4 号位向右错开形成节奏 */
   .shell { width: calc(100% - 36px); }
   .hero { padding-top: 38px; }
   .eyebrow { margin-bottom: 25px; font-size: 7px; letter-spacing: 1.6px; }
@@ -265,6 +322,7 @@ a.contributor-row:hover .contributor-row__arrow { transform: rotate(45deg); }
   .article-prose p { font-size: 14px; }
   .article-prose blockquote { padding-left: 24px; font-size: 25px; }
 }
+/* 系统开启"减少动态效果"时，关掉平滑滚动与所有动画 */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
