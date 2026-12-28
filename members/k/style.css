@@ -122,16 +122,4 @@ img { display: block; width: 100%; }
 .end-small { color: var(--dim); font-size: 14px; }
 .end-foot { margin-top: 72px; color: var(--faint); font-size: 10px; letter-spacing: .2em; }
 
-/* =========================================================
-   08 手机适配（≤640px）：收窄边距、缩小字号、减少留白
-   ========================================================= */
-@media (max-width: 640px) {
-  .top { width: calc(100% - 40px); height: 66px; }
-  .top-label { display: none; }
-  .flow { width: calc(100% - 40px); padding: 52px 0 84px; }
-  .part { margin-bottom: 96px; }
-  .card { padding: 26px 0 0; }
-  .copy > div { font-size: 15.5px; line-height: 2; }
-  .book { margin-bottom: 88px; }
-  .end { min-height: 70vh; }
-}
+/* 本页只做桌面端，未写平板/手机的响应式覆盖 */
