@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NBA 球队与球星介绍网页：30 支球队队徽一览、现役代表球星头像简介。" />
+  <title>NBA 球队与球星一览</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231A1D22'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23E8621C'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='%231A1D22' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+  <style>
+    /* 项目初始化 */
+    :root {
+      --ink: #1A1D22;
+      --muted: #626873;
+      --bg: #F5F6F8;
+      --card: #FFFFFF;
+      --line: #E4E6EA;
+      --accent: #E8621C;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .container { width: min(1080px, 92%); margin: 0 auto; }
+     /* 头部 */
+    .page-header { background: var(--ink); color: #fff; padding: 30px 0; }
+    .header-inner { display: flex; align-items: center; gap: 16px; }
+    .nba-logo {
+      width: 52px; height: 52px; flex: none; background: #fff; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: var(--ink); letter-spacing: 1px;
+    }
+    /* 内容 */
+    .page-header h1 { font-size: 26px; }
+    .page-header p { color: rgba(255,255,255,0.7); font-size: 15px; margin-top: 4px; }
+    /* 返回 MOTIF 首页的入口（本站统一加的导航） */
+    .motif-back { margin-left: auto; flex: none; padding: 8px 14px; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; color: #fff; font-size: 14px; text-decoration: none; }
+    .motif-back:hover { background: #fff; color: var(--ink); }
+
+    .hero-photo { padding: 24px 0 0; }
+    .hero-photo img { width: 100%; height: 320px; object-fit: cover; border-radius: 14px; display: block; }
+
+    .section { padding: 40px 0 8px; }
+    .section-title { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+    .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .section-title .tag { font-size: 13px; font-weight: 500; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 2px 10px; }
+
+    .division { margin-bottom: 26px; }
+    .division-name { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .team-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      padding: 14px 16px; display: flex; align-items: center; gap: 14px;
+    }
+    .team-logo {
+      width: 44px; height: 44px; flex: none; object-fit: contain;
+      background: #fff; border-radius: 8px; border: 1px solid var(--line);
+    }
+    .team-card .city { font-size: 13px; color: var(--muted); }
+    .team-card .name { font-size: 16px; font-weight: 600; margin-top: 2px; }
+
+    .star-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .star-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .star-photo { width: 100%; height: 110px; object-fit: cover; object-position: center top; display: block; background: #eee; }
+    .star-card > div, .star-card h3, .star-card p { padding-left: 18px; padding-right: 18px; }
+    .star-card h3 { font-size: 17px; margin-top: 14px; }
+    .star-meta { font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
+    .star-meta b { color: var(--ink); }
+    .star-card p { font-size: 14px; color: var(--muted); padding-bottom: 18px; }
+
+    .about-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .about-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+    .about-card h3 { font-size: 17px; margin-bottom: 10px; }
+    .about-card p { font-size: 15px; color: var(--muted); }
+
+    .page-footer { padding: 30px 0 36px; color: var(--muted); font-size: 13px; text-align: center; }
+    /* 底部 */
+    @media (max-width: 800px) {
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .star-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+      .hero-photo img { height: 220px; }
+    }
+    @media (max-width: 500px) {
+      .team-grid, .star-grid { grid-template-columns: 1fr; }
+      .page-header h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 头部 -->
+  <header class="page-header">
+    <div class="container header-inner">
+      <div class="nba-logo" aria-hidden="true">NBA</div>
+      <div>
+        <h1>NBA 球队与球星一览</h1>
+        <p>美国职业篮球联赛（NBA）30 支球队分区介绍，以及 2026-27 赛季代表球星简介。</p>
+      </div>
+      <a class="motif-back" href="../../">↖ MOTIF</a>
+    </div>
+  </header>
+<!-- 照片 -->
+  <div class="container hero-photo">
+    <img src="./img/hero.jpg" alt="室内篮球馆赛场照片" />
+  </div>
+<!-- 球队介绍 -->
+  <main class="container">
+    <section class="section">
+      <div class="section-title">球队一览 <span class="tag">30 支</span></div>
+      <div class="division">
+        <div class="division-name">东部联盟 · 大西洋分区</div>
+        <div class="team-grid">
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-01.png" alt="凯尔特人队徽" loading="lazy" />
+            <div><div class="city">波士顿</div><div class="name">凯尔特人</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-02.png" alt="篮网队徽" loading="lazy" />
+            <div><div class="city">布鲁克林</div><div class="name">篮网</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-03.png" alt="尼克斯队徽" loading="lazy" />
+            <div><div class="city">纽约</div><div class="name">尼克斯</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-04.png" alt="76 人队徽" loading="lazy" />
+            <div><div class="city">费城</div><div class="name">76 人</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-05.png" alt="猛龙队徽" loading="lazy" />
+            <div><div class="city">多伦多</div><div class="name">猛龙</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="division">
+        <div class="division-name">东部联盟 · 中央分区</div>
+        <div class="team-grid">
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-06.png" alt="公牛队徽" loading="lazy" />
+            <div><div class="city">芝加哥</div><div class="name">公牛</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-07.png" alt="骑士队徽" loading="lazy" />
+            <div><div class="city">克利夫兰</div><div class="name">骑士</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-08.png" alt="活塞队徽" loading="lazy" />
+            <div><div class="city">底特律</div><div class="name">活塞</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-09.png" alt="步行者队徽" loading="lazy" />
+            <div><div class="city">印第安纳</div><div class="name">步行者</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-10.png" alt="雄鹿队徽" loading="lazy" />
+            <div><div class="city">密尔沃基</div><div class="name">雄鹿</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="division">
+        <div class="division-name">东部联盟 · 东南分区</div>
+        <div class="team-grid">
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-11.png" alt="老鹰队徽" loading="lazy" />
+            <div><div class="city">亚特兰大</div><div class="name">老鹰</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-12.png" alt="黄蜂队徽" loading="lazy" />
+            <div><div class="city">夏洛特</div><div class="name">黄蜂</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-13.png" alt="热火队徽" loading="lazy" />
+            <div><div class="city">迈阿密</div><div class="name">热火</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-14.png" alt="魔术队徽" loading="lazy" />
+            <div><div class="city">奥兰多</div><div class="name">魔术</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-15.png" alt="奇才队徽" loading="lazy" />
+            <div><div class="city">华盛顿</div><div class="name">奇才</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="division">
+        <div class="division-name">西部联盟 · 西北分区</div>
+        <div class="team-grid">
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-16.png" alt="掘金队徽" loading="lazy" />
+            <div><div class="city">丹佛</div><div class="name">掘金</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-17.png" alt="森林狼队徽" loading="lazy" />
+            <div><div class="city">明尼苏达</div><div class="name">森林狼</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-18.png" alt="雷霆队徽" loading="lazy" />
+            <div><div class="city">俄克拉荷马城</div><div class="name">雷霆</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-19.png" alt="开拓者队徽" loading="lazy" />
+            <div><div class="city">波特兰</div><div class="name">开拓者</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-20.png" alt="爵士队徽" loading="lazy" />
+            <div><div class="city">犹他</div><div class="name">爵士</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="division">
+        <div class="division-name">西部联盟 · 太平洋分区</div>
+        <div class="team-grid">
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-21.png" alt="勇士队徽" loading="lazy" />
+            <div><div class="city">金州</div><div class="name">勇士</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-22.png" alt="快船队徽" loading="lazy" />
+            <div><div class="city">洛杉矶</div><div class="name">快船</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-23.png" alt="湖人队徽" loading="lazy" />
+            <div><div class="city">洛杉矶</div><div class="name">湖人</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-24.png" alt="太阳队徽" loading="lazy" />
+            <div><div class="city">菲尼克斯</div><div class="name">太阳</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-25.png" alt="国王队徽" loading="lazy" />
+            <div><div class="city">萨克拉门托</div><div class="name">国王</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="division">
+        <div class="division-name">西部联盟 · 西南分区</div>
+        <div class="team-grid">
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-26.png" alt="独行侠队徽" loading="lazy" />
+            <div><div class="city">达拉斯</div><div class="name">独行侠</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-27.png" alt="火箭队徽" loading="lazy" />
+            <div><div class="city">休斯顿</div><div class="name">火箭</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-28.png" alt="灰熊队徽" loading="lazy" />
+            <div><div class="city">孟菲斯</div><div class="name">灰熊</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-29.png" alt="鹈鹕队徽" loading="lazy" />
+            <div><div class="city">新奥尔良</div><div class="name">鹈鹕</div></div>
+          </div>
+          <div class="team-card">
+            <img class="team-logo" src="./img/team-30.png" alt="马刺队徽" loading="lazy" />
+            <div><div class="city">圣安东尼奥</div><div class="name">马刺</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- 球员介绍 -->
+    <section class="section">
+      <div class="section-title">代表球星 <span class="tag">2026-27 赛季</span></div>
+      <div class="star-grid">
+        <div class="star-card">
+          <img class="star-photo" src="./img/star-01.png" alt="维克托·文班亚马头像" loading="lazy" />
+          <h3>维克托·文班亚马</h3>
+          <div class="star-meta">圣安东尼奥马刺 · <b>中锋</b></div>
+          <p>身高臂长的内线封锁者，护框与盖帽能力突出，是球队重建的核心。</p>
+        </div>
+        <div class="star-card">
+          <img class="star-photo" src="./img/star-02.png" alt="尼古拉·约基奇头像" loading="lazy" />
+          <h3>尼古拉·约基奇</h3>
+          <div class="star-meta">丹佛掘金 · <b>中锋</b></div>
+          <p>传球策应型中锋，多次获得常规赛 MVP，曾率队夺得总冠军。</p>
+        </div>
+        <div class="star-card">
+          <img class="star-photo" src="./img/star-03.png" alt="谢伊·吉尔杰斯-亚历山大头像" loading="lazy" />
+          <h3>谢伊·吉尔杰斯-亚历山大</h3>
+          <div class="star-meta">俄克拉荷马城雷霆 · <b>后卫</b></div>
+          <p>攻防一体的后场核心，得分与抢断兼备，率队跻身西部强队行列。</p>
+        </div>
+        <div class="star-card">
+          <img class="star-photo" src="./img/star-04.png" alt="卢卡·东契奇头像" loading="lazy" />
+          <h3>卢卡·东契奇</h3>
+          <div class="star-meta">洛杉矶湖人 · <b>后卫</b></div>
+          <p>全能得分手，场均得分位居联盟前列，组织串联与突破能力突出。</p>
+        </div>
+        <div class="star-card">
+          <img class="star-photo" src="./img/star-05.png" alt="扬尼斯·阿德托昆博头像" loading="lazy" />
+          <h3>扬尼斯·阿德托昆博</h3>
+          <div class="star-meta">迈阿密热火 · <b>前锋</b></div>
+          <p>人称“字母哥”，身体素质劲爆，内线冲击、篮板与快攻能力强。</p>
+        </div>
+        <div class="star-card">
+          <img class="star-photo" src="./img/star-06.png" alt="杰森·塔图姆头像" loading="lazy" />
+          <h3>杰森·塔图姆</h3>
+          <div class="star-meta">波士顿凯尔特人 · <b>前锋</b></div>
+          <p>东部顶级锋线，得分手段全面，长期带队争夺总冠军。</p>
+        </div>
+        <div class="star-card">
+          <img class="star-photo" src="./img/star-07.png" alt="斯蒂芬·库里头像" loading="lazy" />
+          <h3>斯蒂芬·库里</h3>
+          <div class="star-meta">金州勇士 · <b>后卫</b></div>
+          <p>历史级三分射手，多次夺得总冠军，深刻影响了联盟的投篮风格。</p>
+        </div>
+        <div class="star-card">
+          <img class="star-photo" src="./img/star-08.png" alt="杰伦·布伦森头像" loading="lazy" />
+          <h3>杰伦·布伦森</h3>
+          <div class="star-meta">纽约尼克斯 · <b>后卫</b></div>
+          <p>节奏型后卫，关键时刻得分稳定，率领尼克斯稳居东部前列。</p>
+        </div>
+      </div>
+    </section>
+<!-- 关于NBA -->
+    <section class="section">
+      <div class="section-title">关于 NBA</div>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>联赛概况</h3>
+          <p>NBA（National Basketball Association）是美国职业篮球联赛，现有 30 支球队，分为东部、西部两个联盟，每个联盟各设三个分区。常规赛每年秋季开打，成绩前列的球队进入季后赛。</p>
+        </div>
+        <div class="about-card">
+          <h3>赛季与冠军</h3>
+          <p>常规赛结束后，东西部各取前八名进入季后赛，经过四轮淘汰赛，最终由东西部冠军争夺总冠军奖杯（拉里·奥布莱恩杯），总决赛采用七场四胜制。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+<!-- 底部 -->
+  <footer class="page-footer">
+    <div class="container">NBA 球队与球星一览 </div>
+  </footer>
+</body>
+</html>
