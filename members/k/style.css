@@ -1,42 +1,66 @@
 /* =========================================================
-   01 基础重置
+   BETWEEN THE LINES｜字里行间 —— 专题页样式
+   页面结构见 index.html，本文件按版块从上到下排列：
+   01 基础重置 → 02 配色字体 → 03 顶栏 → 04 文字层级
+   → 05 分块与卡片 → 06 书（图文并置）→ 07 第三、四部分
+   → 08 四篇各自的情绪
    ========================================================= */
+
+
+/* =========================================================
+   01 基础重置
+   只做四件事：盒模型、平滑滚动、去默认边距、图片铺满
+   ========================================================= */
+/* 宽度包含内边距和边框，算尺寸时不用再加 */
 * { box-sizing: border-box; }
+/* 点锚点跳转（比如 PART 01 的 ↓）时平滑滚动，而不是瞬间跳过去 */
 html { scroll-behavior: smooth; }
+/* 浏览器默认给 body 8px 外边距，去掉 */
 body { margin: 0; }
+/* 图片默认按容器宽度撑满，高度按比例自适应 */
 img { display: block; width: 100%; }
+
 
 /* =========================================================
    02 配色与字体
    变量都写在 .feature 上，只作用于本页，不影响首页和其他成员页
    ========================================================= */
 .feature {
-  --paper: #fbfaf7;
-  --card: #f1ece2;
-  --ink: #2c2820;
-  --dim: #6f695d;
-  --faint: #948d7f;
-  --line: rgba(44, 40, 32, .14);
-  --sans: 'DM Sans', -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
-  min-height: 100vh;
+  --paper: #fbfaf7;   /* 纸色底 */
+  --card: #f1ece2;    /* 浅米色，备用 */
+  --ink: #2c2820;     /* 主文字：接近黑，但带一点暖 */
+  --dim: #6f695d;     /* 次要文字：中文注释用这个色 */
+  --faint: #948d7f;   /* 最弱的说明文字：小标签、作者、页脚 */
+  --line: rgba(44, 40, 32, .14);  /* 分隔线：用主文字的色加透明度，比纯灰更协调 */
+  --sans: 'DM Sans', -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; /* 英文用 DM Sans，中文回落到系统字体 */
+  min-height: 100vh;  /* 内容再短也铺满一屏 */
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
 }
 
+/* 链接不要蓝色下划线，颜色跟随父元素 */
 .feature a { color: inherit; text-decoration: none; }
+
 
 /* =========================================================
    03 顶栏
    左品牌 / 中专题名 / 右返回合集；返回按钮 hover 时旋转 45°
    ========================================================= */
+/* 宽度留出 9% 的边距，和最宽 920px 的正文左右对齐 */
 .top { display: flex; width: calc(100% - 9%); height: 78px; align-items: center; justify-content: space-between; gap: 20px; margin: 0 auto; border-bottom: 1px solid var(--line); }
+/* 品牌字略大，字距收紧，看起来更硬朗 */
 .brand { font-size: 27px; font-weight: 500; letter-spacing: -.03em; }
+/* 品牌里的那个点是赭红色，全页唯一的暖色点缀 */
 .brand i { color: #9b4f32; font-style: normal; }
+/* 中间的专题名：8px 小字 + 大字距，像杂志页眉 */
 .top-label { color: var(--faint); font-size: 8px; letter-spacing: 1.7px; }
 .back { display: flex; align-items: center; gap: 8px; font-size: 10px; }
+/* 返回按钮外面那个圆圈 */
 .back span { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid rgba(44, 40, 32, .35); border-radius: 50%; font-size: 13px; transition: .25s; }
+/* 鼠标放上去：圆变成实心墨色，箭头转 45° 指着右上 */
 .back:hover span { color: var(--paper); background: var(--ink); transform: rotate(45deg); }
+
 
 /* =========================================================
    04 版心与文字层级
@@ -44,67 +68,100 @@ img { display: block; width: 100%; }
    依次是：主标题 / 卡片标题 / 导语 / 正文
    .zh 是英文下面的中文注释，统一小号灰字
    ========================================================= */
+/* 正文容器：最宽 920px，两侧各留 4.5%，上下留出呼吸 */
 .flow { width: min(920px, calc(100% - 9%)); margin: 0 auto; padding: 74px 0 110px; }
+/* PART 编号，比正文略大一点，作为段落的路标 */
 .index { font-size: 20px; font-weight: 500; letter-spacing: .01em; }
+/* 编号下面那行全大写英文小标签 */
 .kicker { margin-top: 10px; color: var(--faint); font-size: 11px; letter-spacing: .14em; }
+/* 一级大字：字号随窗口变化，最小 38px，最大 62px */
 .big { margin-top: 26px; font-size: clamp(38px, 5.6vw, 62px); font-weight: 500; letter-spacing: -.025em; line-height: 1.12; }
+/* 一级大字下面的中文，字号约为其一半，不抢主句 */
 .big-zh { margin-top: 16px; font-size: clamp(22px, 3vw, 32px); font-weight: 500; line-height: 1.5; }
+/* 分类标签：BOOKS · STORIES · POETRY 这类 */
 .label { margin-top: 24px; color: var(--faint); font-size: 11px; letter-spacing: .16em; }
+/* 导语：比正文大一号，最多 640px 宽，一行别太长 */
 .lead { max-width: 640px; margin-top: 28px; font-size: clamp(17px, 2.2vw, 21px); line-height: 1.95; }
+/* 正文段落：只作用于 .copy 的直接子元素，段与段之间留 1.35 个行高 */
 .copy > div { margin-top: 1.35em; font-size: 16px; line-height: 2.05; }
+/* 第一段不要顶部空隙 */
 .copy > div:first-child { margin-top: 0; }
+/* 每篇结尾的英文斜体句，颜色比正文深一点，作为收束 */
 .closing { margin-top: 1.8em; color: #4b463c; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.65; font-style: italic; }
+/* 中文注释：单独占一行、小一号、灰色、不倾斜 */
 .zh { display: block; margin-top: 6px; color: var(--dim); font-size: 12px; font-style: normal; font-weight: 400; letter-spacing: .04em; line-height: 1.8; }
+/* 结尾句下面的中文注释，比普通注释大 2px，因为那句本身更大 */
 .closing .zh { font-size: 14px; }
+
 
 /* =========================================================
    05 分块与 PART 01 卡片
    .part 控制每一大块的上下间距；.card 只是加一条顶部分隔线，不要边框
    ========================================================= */
+/* 每个大版块之间的间距 */
 .part { margin-bottom: 128px; }
 .part > .kicker { margin-top: 24px; }
 .part > .fig { margin-top: 36px; }
+/* PART 01 的内容卡：只有顶部一条细线，没有任何边框和底色 */
 .card { padding-top: 34px; border-top: 1px solid var(--line); }
 .card .title { margin-top: 0; }
+/* 卡片标题：比 .big 小一点，仍是衬线感的大字 */
 .title { font-size: clamp(36px, 5.4vw, 58px); font-weight: 500; letter-spacing: -.02em; line-height: 1.12; }
+/* 标题下面那行英文说明，压成小字灰色 */
 .title-sub { margin-top: 14px; color: var(--dim); font-size: 13px; }
+/* 标题与正文之间的分隔线 */
 .rule { height: 0; margin: 28px 0 30px; border-top: 1px solid rgba(44, 40, 32, .16); }
+/* 往下翻的圆形按钮：居中、透明底 */
 .next { display: grid; width: 54px; height: 54px; margin: 46px auto 0; place-items: center; border: 1px solid rgba(44, 40, 32, .18); border-radius: 50%; background: transparent; font-size: 19px; transition: .25s; }
+/* 鼠标放上去：边框变深，箭头轻轻下移，暗示“往下翻” */
 .next:hover { border-color: var(--ink); transform: translateY(5px); }
 
-/* PART 02 引子 */
+/* PART 02 引子：导语比第一部分宽一点，接住下面四篇 */
 .worlds .lead { max-width: 660px; }
+
 
 /* =========================================================
    06 书：图与文并置
-   手机是上下堆叠；880px 以上变两栏，.flip 把图放到右边，四篇交替排
+   默认上下堆叠；880px 以上变两栏，.flip 把图放到右边，四篇交替排
    ========================================================= */
+/* 一本书就是一块网格：默认一栏，图、图注、正文依次往下排 */
 .book { display: grid; grid-template-columns: 1fr; row-gap: 22px; margin-bottom: 120px; padding-top: 34px; border-top: 1px solid var(--line); }
 /* 英文书名是视觉主体：衬线大字；中文紧接着，只负责说清意思 */
 .book-title { margin-top: 14px; font-family: 'Instrument Serif', 'Noto Serif SC', serif; font-size: clamp(32px, 4.6vw, 50px); font-weight: 400; letter-spacing: -.01em; line-height: 1.04; }
+/* 中文书名：小字、灰色、略放宽字距，明确是释义不是标题 */
 .book-zh { margin-top: 10px; color: var(--dim); font-size: 14px; letter-spacing: .08em; }
 .head .kicker { margin-top: 12px; }
 .head .book-title { margin-top: 10px; }
+/* 书影：圆角 10px，宽度撑满所在栏 */
 .fig img { display: block; width: 100%; height: auto; border-radius: 10px; }
 /* 作者与短句属于注释层，压到最弱 */
 .byline { color: var(--faint); font-size: 12px; line-height: 1.8; letter-spacing: .02em; }
 .tagline { margin-top: 10px; color: var(--faint); font-size: 9px; letter-spacing: .18em; line-height: 1.9; }
+/* 正文里的“书脊标签”：The Stranger / 局外人 这种小字行 */
 .text .mini { margin-top: 1.9em; font-size: 11px; letter-spacing: .15em; line-height: 2; }
 .text .mini:first-child { margin-top: 0; }
 .text .mini span { color: var(--dim); letter-spacing: .06em; }
+/* 正文里的小标题（如《偷情的女人》） */
 .text .aside-title { font-size: clamp(18px, 2.2vw, 21px); line-height: 1.7; }
+/* 小标题后附的英文原题，缩小到 82% */
 .text .aside-title em { color: var(--dim); font-size: .82em; }
 
 /* 880px 以上：左图右文，.head 通栏，.flip 时左右对调 */
 @media (min-width: 880px) {
+  /* 两栏：图 5 份、文 6 份，中间空 58px */
   .book { grid-template-columns: 5fr 6fr; column-gap: 58px; row-gap: 0; align-items: start; }
+  /* 书名和编号横跨两栏，放在第一行 */
   .head { grid-column: 1 / -1; grid-row: 1; }
+  /* 图在左栏第二行；作者信息在它下面第三行 */
   .fig { grid-column: 1; grid-row: 2; margin-top: 40px; }
   .side { grid-column: 1; grid-row: 3; margin-top: 22px; }
+  /* 正文在右栏，从第二行起占两行，和左边的图对齐 */
   .text { grid-column: 2; grid-row: 2 / span 2; margin-top: 40px; }
+  /* 加了 .flip 的书，图和文互换左右栏 */
   .book.flip .fig { grid-column: 2; }
   .book.flip .side { grid-column: 2; }
   .book.flip .text { grid-column: 1; }
+  /* 第二部分的引语在桌面端多留一点上间距 */
   .worlds .big { margin-top: 30px; }
 }
 
@@ -120,6 +177,7 @@ img { display: block; width: 100%; }
 
 /* PART 04 独立成一页：至少占满一屏，只有一句话和一行页脚 */
 .end { display: flex; min-height: 92vh; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+/* 结尾三行（标签、主句、小字）作为一个整体居中 */
 .end-main { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .end .big { margin-top: 0; font-size: clamp(30px, 5vw, 54px); }
 .end .big-zh { margin-top: 0; font-size: clamp(18px, 2.5vw, 24px); }
@@ -127,7 +185,9 @@ img { display: block; width: 100%; }
 /* 结尾页的 PART 04 小标签：只做结构标记，不抢主句 */
 .end .end-index { margin: 0 0 12px; color: var(--faint); font-size: 10px; font-weight: 400; letter-spacing: .2em; }
 .end .end-index .zh { margin-top: 8px; font-size: 11px; }
+/* 最底部那行 MOTIF · THANK YOU FOR READING，离主句 72px */
 .end-foot { margin-top: 72px; color: var(--faint); font-size: 10px; letter-spacing: .2em; }
+
 
 /* =========================================================
    08 四篇各自的情绪
@@ -136,44 +196,61 @@ img { display: block; width: 100%; }
    ========================================================= */
 
 /* 01 局外人：冷、疏离 —— 去色、方角、字距收紧 */
+/* 书影去掉圆角，降低 55% 饱和度，像一份档案照片 */
 .book.mood-calm .fig img { border-radius: 0; filter: grayscale(.55) contrast(1.06); }
+/* 书名挤得更紧，读起来更冷 */
 .book.mood-calm .book-title { letter-spacing: -.035em; }
+/* 小标签的字距拉得更开，像标签贴纸 */
 .book.mood-calm .head .kicker { letter-spacing: .22em; }
+/* 正文行距压紧，节奏更快 */
 .book.mood-calm .text > div { line-height: 2; }
 
 /* 02 小王子：暖、柔 —— 米色衬底、圆角图、斜体书名 */
+/* 整块铺米色底、加 8px 圆角和内边距，从纸面里浮出来 */
 .book.mood-warm { padding: 46px 40px; background: #f7f1e6; border-top: 0; border-radius: 8px; }
+/* 书影用大圆角，并加一点暖色偏移 */
 .book.mood-warm .fig img { border-radius: 18px; filter: saturate(1.06) sepia(.08); }
+/* 书名改斜体，语气变软 */
 .book.mood-warm .book-title { font-style: italic; letter-spacing: 0; }
+/* 行距放宽，读慢一点 */
 .book.mood-warm .text > div { line-height: 2.15; }
 
 /* 03 蛊真人：沉、紧 —— 整块反相成深色，图上压暗，文字转浅 */
+/* 这一块自带一套配色变量，块内所有用到 var() 的文字和线条都会跟着变 */
 .book.mood-tense {
   --ink: #eee7dd;
   --dim: #b3a599;
   --faint: #8d8175;
   --line: rgba(238, 231, 221, .18);
   padding: 46px 40px;
-  background: #1c1917;
+  background: #1c1917;  /* 近黑，但不是纯黑 */
   border-top: 0;
   border-radius: 8px;
-  color: var(--ink);
+  color: var(--ink);    /* 父级继承的墨色已经算出来了，这里重新指定一次才会变浅 */
 }
+/* 书影压暗、加对比，接近书里的暗调插画 */
 .book.mood-tense .fig img { border-radius: 4px; filter: contrast(1.12) saturate(.78) brightness(.94); }
+/* 书名放到 62px，成为这一屏最重的东西 */
 .book.mood-tense .book-title { font-size: clamp(38px, 5.6vw, 62px); }
+/* 结尾句原本写死了深色，深底上要单独改成浅色 */
 .book.mood-tense .closing { color: var(--ink); }
+/* 行距收一点，读起来更紧 */
 .book.mood-tense .text > div { line-height: 2; }
 
 /* 04 飞鸟集：轻、透 —— 图收小、正文变窄，整体留白更多 */
+/* 书名去掉加粗感，字距略放开 */
 .book.mood-light .book-title { font-weight: 400; letter-spacing: .02em; }
+/* 行距放到 2.25，是四篇里最松的 */
 .book.mood-light .text > div { line-height: 2.25; }
 
 /* 桌面上让 03、04 换一种版面：图和文改成上下排，和前后两篇的两栏拉开差别 */
 @media (min-width: 880px) {
+  /* 03：图通栏，图和文都横跨两栏，正文从下方开始 */
   .book.mood-tense .fig { grid-column: 1 / -1; grid-row: 2; margin-top: 36px; }
   .book.mood-tense .side { grid-column: 1 / -1; grid-row: 3; margin-top: 16px; }
   .book.mood-tense .text { grid-column: 1 / -1; grid-row: 4; max-width: 680px; margin-top: 36px; }
 
+  /* 04：图缩到 430px 居中，标题、作者、正文全部居中，正文限宽 560px */
   .book.mood-light .fig { grid-column: 1 / -1; grid-row: 2; max-width: 430px; margin: 40px auto 0; }
   .book.mood-light .side { grid-column: 1 / -1; grid-row: 3; margin-top: 16px; text-align: center; }
   .book.mood-light .head { text-align: center; }
