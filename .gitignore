@@ -2,3 +2,6 @@
 .trae-html-share-packages/
 node_modules/
 dist/
+
+# 本地备用包，不进仓库
+MOTIF-本地版.zip

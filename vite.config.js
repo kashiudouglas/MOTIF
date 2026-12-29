@@ -12,7 +12,7 @@ export default defineConfig({
         // 首页
         main: resolve(__dirname, 'index.html'),
         // 成员专题页：目录名按姓名首字母命名（k / kw / z / l）
-        kashiu: resolve(__dirname, 'members/k/index.html'), // 任喆 · 字里行间
+        kashiu: resolve(__dirname, 'members/k/index.html'), // kashiu · 字里行间
         zhangsunShaobo: resolve(__dirname, 'members/z/index.html'), // 长孙少波 · 崩坏：星穹铁道
         zhangsunShaoboCharacters: resolve(__dirname, 'members/z/characters.html'),
         zhangsunShaoboWorlds: resolve(__dirname, 'members/z/worlds.html'),
