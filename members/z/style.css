@@ -3,9 +3,9 @@
    文件名：style.css
 
    五个页面的样式全在这里，改这个文件，五个页面一起变。
-   配色走「冷白技术风」：浅灰底 + 白卡片 + 墨色字 + 青绿单色点缀，
+   配色走「冷白技术风」：浅灰蓝底 + 白卡片 + 墨色字 + 钢蓝单色点缀，
    直角、1px 细线、不用渐变和阴影，像车厢时刻表 / 站牌。
-   想换主色：按 Ctrl + H 把 #0f6f66 全部替换掉即可。
+   想换主色：按 Ctrl + H 把 #1b5fc1 全部替换掉即可。
    =================================================================== */
 
 
@@ -17,13 +17,13 @@
 }
 
 :root {
-  --paper: #f3f4f5;   /* 页面底色 */
+  --paper: #f2f4f9;   /* 页面底色（偏冷的浅蓝白） */
   --card: #ffffff;    /* 卡片底色 */
-  --ink: #15191d;     /* 主文字 */
-  --muted: #5b656e;   /* 次要文字 */
-  --faint: #8b949c;   /* 最弱的说明文字 */
-  --line: #d6dade;    /* 细线 */
-  --accent: #0f6f66;  /* 唯一的点缀色：青绿 */
+  --ink: #111722;     /* 主文字（带一点蓝的墨色） */
+  --muted: #586072;   /* 次要文字 */
+  --faint: #8a92a3;   /* 最弱的说明文字 */
+  --line: #d6dce8;    /* 细线 */
+  --accent: #1b5fc1;  /* 唯一的点缀色：钢蓝 */
   --mono: "SF Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
 }
 
@@ -55,7 +55,7 @@ img {
 
 /* ---------- 2. 顶部导航栏（每个页面都有，靠它跳来跳去） ---------- */
 .top {
-  background: rgba(243, 244, 245, 0.92);
+  background: rgba(242, 244, 249, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
   position: sticky;
@@ -100,7 +100,7 @@ img {
   border-bottom-color: var(--ink);
 }
 
-/* 当前所在的页面，导航里这一项是青绿的 */
+/* 当前所在的页面，导航里这一项是钢蓝的 */
 .menu a.on {
   color: var(--accent);
   border-bottom-color: var(--accent);
@@ -124,8 +124,8 @@ img {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(21, 25, 29, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(21, 25, 29, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(17, 29, 51, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 29, 51, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
   pointer-events: none;
 }
@@ -136,7 +136,7 @@ img {
   /* 让内容压在底纹的上面 */
 }
 
-/* 小标签上方一条短青绿横线，给空旷的首屏一个落点 */
+/* 小标签上方一条短钢蓝横线，给空旷的首屏一个落点 */
 .hero .wrap::before {
   content: "";
   display: block;
@@ -178,7 +178,7 @@ img {
   flex-wrap: wrap;
 }
 
-/* 主按钮：实心墨色块，hover 反相成青绿 */
+/* 主按钮：实心墨色块，hover 反相成钢蓝 */
 .btn {
   display: inline-block;
   padding: 11px 30px;
@@ -225,7 +225,7 @@ h2 {
   letter-spacing: 1px;
 }
 
-/* 每个大标题前加一小段青绿竖条，代替装饰图 */
+/* 每个大标题前加一小段钢蓝竖条，代替装饰图 */
 h2::before {
   content: "";
   display: inline-block;
@@ -259,7 +259,7 @@ p.text {
   transition: 0.2s;
 }
 
-/* 鼠标放上去：边框变青绿，卡片不动、不加阴影 */
+/* 鼠标放上去：边框变钢蓝，卡片不动、不加阴影 */
 .card:hover {
   border-color: var(--accent);
 }
@@ -344,8 +344,9 @@ p.text {
   margin-bottom: 4px;
 }
 
-/* 名字下面那行「属性 · 命途」：等宽字，青绿，像属性表 */
-.meta {
+/* 名字下面那行「属性 · 命途」：等宽字，钢蓝，像属性表。
+   写成 .role p.meta 是为了压过后面的 .role p，否则颜色会被改成灰色 */
+.role p.meta {
   font-family: var(--mono);
   font-size: 12px;
   color: var(--accent);
@@ -398,7 +399,7 @@ p.text {
   border-top-color: var(--accent);
 }
 
-/* 不只一个属性时用这个青绿 */
+/* 不只一个属性时用这个钢蓝 */
 
 
 /* ---------- 8. 世界页 ---------- */
@@ -448,8 +449,8 @@ p.text {
   font-family: var(--mono);
   font-size: 11px;
   color: var(--accent);
-  background: rgba(15, 111, 102, 0.06);
-  border: 1px solid rgba(15, 111, 102, 0.28);
+  background: rgba(27, 95, 193, 0.07);
+  border: 1px solid rgba(27, 95, 193, 0.3);
   border-radius: 2px;
   padding: 1px 8px;
   margin-bottom: 10px;
@@ -551,7 +552,7 @@ p.text {
   padding: 10px 14px;
 }
 
-/* 点进去的时候边框变青绿，知道自己在填哪一格 */
+/* 点进去的时候边框变钢蓝，知道自己在填哪一格 */
 .form input:focus,
 .form select:focus,
 .form textarea:focus {
