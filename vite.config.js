@@ -17,7 +17,6 @@ export default defineConfig({
         zhangsunShaoboCharacters: resolve(__dirname, 'members/z/characters.html'),
         zhangsunShaoboWorlds: resolve(__dirname, 'members/z/worlds.html'),
         zhangsunShaoboSystem: resolve(__dirname, 'members/z/system.html'),
-        zhangsunShaoboJoin: resolve(__dirname, 'members/z/join.html'),
         kouwenjun: resolve(__dirname, 'members/kw/index.html'), // 寇文俊 · 超凡蜘蛛侠
         liwenhui: resolve(__dirname, 'members/l/index.html'), // 李文慧 · 爱好志
         lisiyuan: resolve(__dirname, 'members/ls/index.html'), // 李思远 · NBA 球队与球星
