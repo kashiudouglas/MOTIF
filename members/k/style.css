@@ -66,8 +66,8 @@ img { display: block; width: 100%; }
 .part > .fig { margin-top: 36px; }
 .card { padding-top: 34px; border-top: 1px solid var(--line); }
 .card .title { margin-top: 0; }
-.title { font-size: clamp(33px, 4.9vw, 50px); font-weight: 500; letter-spacing: -.02em; line-height: 1.14; }
-.title-sub { margin-top: 14px; color: var(--dim); font-size: 15px; }
+.title { font-size: clamp(36px, 5.4vw, 58px); font-weight: 500; letter-spacing: -.02em; line-height: 1.12; }
+.title-sub { margin-top: 14px; color: var(--dim); font-size: 13px; }
 .rule { height: 0; margin: 28px 0 30px; border-top: 1px solid rgba(44, 40, 32, .16); }
 .next { display: grid; width: 54px; height: 54px; margin: 46px auto 0; place-items: center; border: 1px solid rgba(44, 40, 32, .18); border-radius: 50%; background: transparent; font-size: 19px; transition: .25s; }
 .next:hover { border-color: var(--ink); transform: translateY(5px); }
@@ -80,13 +80,15 @@ img { display: block; width: 100%; }
    手机是上下堆叠；880px 以上变两栏，.flip 把图放到右边，四篇交替排
    ========================================================= */
 .book { display: grid; grid-template-columns: 1fr; row-gap: 22px; margin-bottom: 120px; padding-top: 34px; border-top: 1px solid var(--line); }
-.book-title { margin-top: 14px; font-size: clamp(24px, 3.2vw, 30px); font-weight: 500; letter-spacing: .01em; }
-.book-zh { margin-top: 8px; color: var(--dim); font-size: 15px; }
+/* 英文书名是视觉主体：衬线大字；中文紧接着，只负责说清意思 */
+.book-title { margin-top: 14px; font-family: 'Instrument Serif', 'Noto Serif SC', serif; font-size: clamp(32px, 4.6vw, 50px); font-weight: 400; letter-spacing: -.01em; line-height: 1.04; }
+.book-zh { margin-top: 10px; color: var(--dim); font-size: 14px; letter-spacing: .08em; }
 .head .kicker { margin-top: 12px; }
 .head .book-title { margin-top: 10px; }
 .fig img { display: block; width: 100%; height: auto; border-radius: 10px; }
-.byline { color: var(--dim); font-size: 14px; line-height: 1.7; }
-.tagline { margin-top: 14px; color: var(--faint); font-size: 10px; letter-spacing: .15em; line-height: 1.9; }
+/* 作者与短句属于注释层，压到最弱 */
+.byline { color: var(--faint); font-size: 12px; line-height: 1.8; letter-spacing: .02em; }
+.tagline { margin-top: 10px; color: var(--faint); font-size: 9px; letter-spacing: .18em; line-height: 1.9; }
 .text .mini { margin-top: 1.9em; font-size: 11px; letter-spacing: .15em; line-height: 2; }
 .text .mini:first-child { margin-top: 0; }
 .text .mini span { color: var(--dim); letter-spacing: .06em; }
@@ -110,12 +112,14 @@ img { display: block; width: 100%; }
    07 PART 03 与 PART 04
    outro 是过渡段；end 是整页结束页，垂直居中、尽量留白
    ========================================================= */
-.outro { padding-top: 10px; border-top: 1px solid var(--line); }
-.outro .copy { max-width: 660px; margin-top: 30px; }
-.outro .line { margin-top: 2em; font-size: clamp(19px, 2.4vw, 24px); }
+/* PART 03 很短，不再加内容：用大留白把 Becoming. 变成一个停顿 */
+.outro { display: flex; min-height: 64vh; flex-direction: column; justify-content: center; padding-top: 10px; border-top: 1px solid var(--line); }
+.outro .big { margin-top: 40px; }
+.outro .copy { max-width: 660px; margin-top: 48px; }
+.outro .line { margin-top: 2.2em; font-size: clamp(19px, 2.4vw, 24px); }
 
-/* PART 04 */
-.end { display: flex; min-height: 78vh; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+/* PART 04 独立成一页：至少占满一屏，只有一句话和一行页脚 */
+.end { display: flex; min-height: 92vh; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .end-main { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .end .big { margin-top: 0; font-size: clamp(30px, 5vw, 54px); }
 .end .big-zh { margin-top: 0; font-size: clamp(18px, 2.5vw, 24px); }
@@ -124,5 +128,56 @@ img { display: block; width: 100%; }
 .end .end-index { margin: 0 0 12px; color: var(--faint); font-size: 10px; font-weight: 400; letter-spacing: .2em; }
 .end .end-index .zh { margin-top: 8px; font-size: 11px; }
 .end-foot { margin-top: 72px; color: var(--faint); font-size: 10px; letter-spacing: .2em; }
+
+/* =========================================================
+   08 四篇各自的情绪
+   统一的是字体、间距基准和纸色；不统一的是图片处理、标题手法和版面重心。
+   四篇不该长得一模一样。
+   ========================================================= */
+
+/* 01 局外人：冷、疏离 —— 去色、方角、字距收紧 */
+.book.mood-calm .fig img { border-radius: 0; filter: grayscale(.55) contrast(1.06); }
+.book.mood-calm .book-title { letter-spacing: -.035em; }
+.book.mood-calm .head .kicker { letter-spacing: .22em; }
+.book.mood-calm .text > div { line-height: 2; }
+
+/* 02 小王子：暖、柔 —— 米色衬底、圆角图、斜体书名 */
+.book.mood-warm { padding: 46px 40px; background: #f7f1e6; border-top: 0; border-radius: 8px; }
+.book.mood-warm .fig img { border-radius: 18px; filter: saturate(1.06) sepia(.08); }
+.book.mood-warm .book-title { font-style: italic; letter-spacing: 0; }
+.book.mood-warm .text > div { line-height: 2.15; }
+
+/* 03 蛊真人：沉、紧 —— 整块反相成深色，图上压暗，文字转浅 */
+.book.mood-tense {
+  --ink: #eee7dd;
+  --dim: #b3a599;
+  --faint: #8d8175;
+  --line: rgba(238, 231, 221, .18);
+  padding: 46px 40px;
+  background: #1c1917;
+  border-top: 0;
+  border-radius: 8px;
+  color: var(--ink);
+}
+.book.mood-tense .fig img { border-radius: 4px; filter: contrast(1.12) saturate(.78) brightness(.94); }
+.book.mood-tense .book-title { font-size: clamp(38px, 5.6vw, 62px); }
+.book.mood-tense .closing { color: var(--ink); }
+.book.mood-tense .text > div { line-height: 2; }
+
+/* 04 飞鸟集：轻、透 —— 图收小、正文变窄，整体留白更多 */
+.book.mood-light .book-title { font-weight: 400; letter-spacing: .02em; }
+.book.mood-light .text > div { line-height: 2.25; }
+
+/* 桌面上让 03、04 换一种版面：图和文改成上下排，和前后两篇的两栏拉开差别 */
+@media (min-width: 880px) {
+  .book.mood-tense .fig { grid-column: 1 / -1; grid-row: 2; margin-top: 36px; }
+  .book.mood-tense .side { grid-column: 1 / -1; grid-row: 3; margin-top: 16px; }
+  .book.mood-tense .text { grid-column: 1 / -1; grid-row: 4; max-width: 680px; margin-top: 36px; }
+
+  .book.mood-light .fig { grid-column: 1 / -1; grid-row: 2; max-width: 430px; margin: 40px auto 0; }
+  .book.mood-light .side { grid-column: 1 / -1; grid-row: 3; margin-top: 16px; text-align: center; }
+  .book.mood-light .head { text-align: center; }
+  .book.mood-light .text { grid-column: 1 / -1; grid-row: 4; max-width: 560px; margin: 36px auto 0; }
+}
 
 /* 本页只做桌面端，未写平板/手机的响应式覆盖 */
