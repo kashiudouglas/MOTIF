@@ -149,7 +149,49 @@ a.contributor-row:hover .contributor-row__arrow { transform: rotate(45deg); }
 .footer__credits { display: flex; justify-content: space-between; margin-top: 62px; padding-block: 18px; border-block: 1px solid var(--line); color: var(--muted); font-size: 8px; letter-spacing: 1.2px; }
 .footer__bottom { display: flex; justify-content: space-between; padding-top: 22px; color: var(--muted); font-size: 8px; letter-spacing: 1.1px; }
 /* =========================================================
-   09 桌面端说明
+   09 顶部留言条（互动区）
+   位置在全站最上面、页头之上。默认只占一行：标签 + 输入 + 发送 + 条数；
+   展开后向下展开一个浅色列表，列出最近的留言
+   ========================================================= */
+/* 整条：纸色底，底部一条细线，和页头分开 */
+.guestbook { position: relative; z-index: 60; border-bottom: 1px solid var(--line); background: var(--paper); }
+/* 一行三段：左边标签、中间表单、右边条数按钮 */
+.guestbook__inner { display: flex; height: 52px; align-items: center; gap: 26px; }
+/* 左侧标签：10px 大写 + 中文小字，和全站其他小标签一致 */
+.guestbook__label { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 9px; font-weight: 600; letter-spacing: 1.8px; }
+.guestbook__label span { color: var(--accent); font-family: var(--serif); font-size: 11px; font-weight: 400; letter-spacing: .08em; }
+/* 表单：署名窄、正文宽，占满中间的剩余空间 */
+.guestbook__form { display: flex; flex: 1; align-items: center; gap: 14px; }
+/* 输入框只有底部一条细线，没有边框和底色，保持编辑感 */
+.guestbook__form input { min-width: 0; padding: 6px 2px; border: 0; border-bottom: 1px solid var(--line); outline: 0; background: transparent; color: var(--ink); font-family: var(--serif); font-size: 12px; letter-spacing: .02em; transition: border-color .2s; }
+.guestbook__form input::placeholder { color: var(--muted); }
+/* 聚焦时底线变赭红，提示正在输入 */
+.guestbook__form input:focus { border-bottom-color: var(--accent); }
+.guestbook__name { width: 120px; }
+.guestbook__text { flex: 1; max-width: 520px; }
+/* 发送按钮：墨色方块，hover 变赭红，和卡片上的圆形箭头不是一套，故意做成“按钮” */
+.guestbook__form button { padding: 7px 18px; border: 0; background: var(--ink); color: var(--paper); font-size: 9px; font-weight: 600; letter-spacing: 1.4px; cursor: pointer; transition: background .2s; }
+.guestbook__form button:hover { background: var(--accent); }
+/* 发送后的提示文字：默认隐藏，有内容时才显示 */
+.guestbook__status { color: var(--accent); font-size: 9px; letter-spacing: .08em; white-space: nowrap; }
+/* 右侧条数按钮：透明底、纯文字，箭头跟着展开状态转 180° */
+.guestbook__toggle { display: flex; align-items: center; gap: 7px; padding: 6px 0; border: 0; background: transparent; color: var(--muted); font-size: 9px; letter-spacing: 1.3px; cursor: pointer; }
+.guestbook__toggle b { color: var(--accent); font-weight: 600; }
+.guestbook__toggle span { font-size: 11px; transition: transform .25s; }
+.guestbook__toggle[aria-expanded="true"] span { transform: rotate(180deg); }
+/* 展开的列表：比纸色略深一档，作为“抽屉” */
+.guestbook__list { border-top: 1px solid var(--line); background: var(--collection); }
+/* 每条留言一行：署名 / 内容 / 时间，内容占满中间并允许换行 */
+.guestbook__items { max-height: 232px; margin: 0; padding: 18px 0; overflow-y: auto; list-style: none; }
+.guestbook__items li { display: grid; grid-template-columns: 150px 1fr 78px; gap: 20px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.guestbook__items li:last-child { border-bottom: 0; }
+.guestbook__items b { font-family: var(--serif); font-size: 13px; font-weight: 500; letter-spacing: .04em; }
+.guestbook__items p { margin: 0; font-family: var(--serif); font-size: 12px; line-height: 1.9; word-break: break-word; }
+.guestbook__items time { justify-self: end; color: var(--muted); font-size: 8px; letter-spacing: 1px; }
+/* 一条留言都没有时的占位文字 */
+.guestbook__empty { margin: 0; padding: 22px 0 26px; color: var(--muted); font-family: var(--serif); font-size: 12px; }
+/* =========================================================
+   10 桌面端说明
    本项目只做桌面端展示，原来的平板/手机响应式规则已移除，
    页面在任何宽度下都按桌面栅格渲染
    ========================================================= */

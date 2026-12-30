@@ -18,6 +18,27 @@
     <!-- 无障碍跳转链接：键盘用户按 Tab 可直接跳到正文，平时藏在屏幕外 -->
     <a class="skip-link" href="#main-content">跳至主要内容</a>
 
+    <!-- 顶部留言条：全站最上面的一条互动区，发送后立刻出现在下方列表里。
+         目前留言存在浏览器本地（localStorage），以后接后端只需改 main.js 的 saveGuest -->
+    <div class="guestbook" id="guestbook">
+      <div class="shell guestbook__inner">
+        <span class="guestbook__label">GUESTBOOK<span>留言</span></span>
+        <form class="guestbook__form" id="guestbook-form">
+          <input class="guestbook__name" id="guestbook-name" type="text" maxlength="10" placeholder="署名" aria-label="署名，可留空" />
+          <input class="guestbook__text" id="guestbook-text" type="text" maxlength="60" placeholder="留下一句话…" aria-label="留言内容" required />
+          <button type="submit">发送</button>
+        </form>
+        <span class="guestbook__status" id="guestbook-status" role="status"></span>
+        <button class="guestbook__toggle" id="guestbook-toggle" type="button" aria-expanded="false" aria-controls="guestbook-list">留言 <b id="guestbook-count">0</b> 条 <span>↓</span></button>
+      </div>
+      <div class="guestbook__list" id="guestbook-list" hidden>
+        <div class="shell">
+          <ul class="guestbook__items" id="guestbook-items"></ul>
+          <p class="guestbook__empty" id="guestbook-empty">还没有留言，成为第一个。</p>
+        </div>
+      </div>
+    </div>
+
     <!-- 页头：品牌 + 期号 + 导航，滚动时吸顶 -->
     <header class="site-header">
       <div class="shell site-header__inner">
