@@ -257,4 +257,15 @@ img { display: block; width: 100%; }
   .book.mood-light .text { grid-column: 1 / -1; grid-row: 4; max-width: 560px; margin: 36px auto 0; }
 }
 
+/* =========================================================
+   09 右下角个人主页入口
+   固定在整个视口右下角，滚动时一直可见；
+   换网址只需要改 index.html 里 .site-link 的 href，样式不用动
+   ========================================================= */
+.site-link { position: fixed; right: 26px; bottom: 26px; z-index: 20; display: flex; align-items: center; gap: 9px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 999px; background: rgba(251, 250, 247, .9); color: var(--dim); font-size: 9px; font-weight: 500; letter-spacing: 1.4px; backdrop-filter: blur(8px); transition: color .25s, border-color .25s, transform .25s; }
+/* hover：文字变深、边框变实、整块轻轻上浮，箭头同时转 45° 指右上 */
+.site-link:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-3px); }
+.site-link b { color: #9b4f32; font-size: 11px; font-weight: 400; transition: transform .25s; }
+.site-link:hover b { transform: rotate(45deg); }
+
 /* 本页只做桌面端，未写平板/手机的响应式覆盖 */
